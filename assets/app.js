@@ -1,7 +1,8 @@
 (() => {
-const S = {type: '', region: '', sort: 'index', dir: -1, open: '', infra: '', col: 'eci', colDir: -1, all: false};
+const S = {type: '', region: '', sort: 'index', dir: -1, open: '', infra: '', col: 'eci', colDir: -1, all: false, compare: []};
 const BAND = 3;
 const TOP = 10;
+const MAX_COMPARE = 5;
 const mix = (r) => r.input_price === null || r.output_price === null ? null : (3 * r.input_price + +r.output_price) / 4;
 const score = (v) => num(v) === null ? 'Unverified' : (+v).toFixed(1);
 const byScore = (a, b) => (num(b.index) ?? -1) - (num(a.index) ?? -1);
@@ -9,6 +10,7 @@ const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
 const OK = ['Supported', 'Region available', 'Self-host'];
 const color = (t) => t === 'Proprietary' ? dash.colors[0] : t === 'Open-weight' ? dash.colors[1] : 'var(--cds-chart-muted)';
 const usd = (v) => v === null ? 'Unverified' : '$' + (v < 1 && Math.round(v * 1000) % 10 ? v.toFixed(3) : v.toFixed(2));
+const inOut = (r) => num(r.input_price) === null || num(r.output_price) === null ? '' : `${usd(num(r.input_price))} in · ${usd(num(r.output_price))} out`;
 const picked = (rows) => rows.filter((r) => (!S.type || r.type === S.type) && (!S.region || OK.includes(r[S.region])));
 const message = (el, text) => { const p = document.createElement('p'); p.className = 'sl-sub'; p.textContent = text; el.replaceChildren(p); };
 const waiting = (el, g) => {
@@ -29,7 +31,7 @@ dash.calc('leaders', {
     if (!top || !open || !value) return [];
     const tied = models.filter((m) => score(m.index) === score(top.index)).sort(byScore).map((m) => m.model).join(' · ');
     return [{top_model: tied, top_index: +top.index, open_model: open.model, open_index: +open.index,
-      gap: top.index - open.index, value_model: value.model, value_index: +value.index, value_cost: mix(value)}];
+      gap: top.index - open.index, value_model: value.model, value_index: +value.index, value_cost: inOut(value)}];
   }
 });
 
@@ -38,7 +40,7 @@ dash.calc('equivalents', {
   description: 'Other models for each model, ordered by smallest index difference. diff is the peer index minus the model index',
   inputs: ['models'],
   fn: (models) => models.filter((m) => num(m.index) !== null).flatMap((m) => models.filter((p) => p.model !== m.model && num(p.index) !== null)
-    .map((p) => ({model: m.model, peer: p.model, peer_type: p.type, peer_cost: mix(p) ?? '', diff: p.index - m.index}))
+    .map((p) => ({model: m.model, peer: p.model, peer_type: p.type, peer_cost: mix(p) ?? '', peer_price: inOut(p), diff: p.index - m.index}))
     .sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff) || b.diff - a.diff || a.peer_cost - b.peer_cost))
 });
 
@@ -81,7 +83,7 @@ const detail = (r, cols) => {
     const b = node('button', 'sl-open', e.peer); b.type = 'button'; b.onclick = () => jumpTo(e.peer);
     const v = node('span', 'sl-val'); v.append(mark(node('span', '', signed(e.diff)), 'equivalents', 'diff', 'model=' + e.model + '&peer=' + e.peer), ' pts');
     const h = spec(e.peer);
-    const meta = [e.peer_type, 'blended price ' + usd(num(e.peer_cost))];
+    const meta = [e.peer_type, e.peer_price || 'price unverified'];
     if (h) meta.push('min. ' + gb(h.min_memory_gb));
     d.append(b, v, node('span', 'sl-meta', meta.join(' · ')));
     return d;
@@ -158,17 +160,18 @@ dash.draw('lead', (el) => {
   const g = dash.data('leaders');
   const row = g.status === 'ok' && g.data ? g.data[0] : null;
   const f = el.dataset.field;
-  el.textContent = !row ? '—' : f === 'value_cost' ? usd(row[f]) : typeof row[f] === 'number' ? row[f].toFixed(1) : row[f];
+  el.textContent = !row ? '—' : typeof row[f] === 'number' ? row[f].toFixed(1) : row[f];
 });
 dash.draw('asof', (el) => {
   const g = dash.data('models');
   el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r.checked) : '—';
 });
 
-dash.draw('scores', (el) => {
+// Columns shared by the score table and the comparison.
+const scoreColumns = () => {
   const sets = ['models', 'tasks', 'task_scores', 'vals_index', 'hardware'].map(dash.data);
   const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
-  if (bad) return waiting(el, bad);
+  if (bad) return {bad};
   const [models, tasks, taskScores, vals, hw] = sets.map((g) => g.data);
   const column = (key, name, rows, value, fmt, opts) => {
     const at = new Map(rows.map((r) => [r.model, r]));
@@ -180,14 +183,22 @@ dash.draw('scores', (el) => {
   };
   const percent = (v) => (Math.round(v * 10) / 10).toFixed(1) + '%';
   const spread = (r) => num(r.stderr) === null ? '' : '±' + (+r.stderr).toFixed(1);
-  const cols = [
+  const price = (key, name, field) => column(key, name, models, (r) => num(r[field]), usd, {source: 'models', field});
+  return {models, cols: [
     column('eci', 'Capability (ECI)', models, (r) => num(r.index), score, {source: 'models', field: 'index',
       range: (r) => num(r.low) === null || num(r.high) === null ? '' : score(r.low) + '–' + score(r.high)}),
     column('vals', 'Vals Index', vals, (r) => num(r.score), percent, {source: 'vals_index', field: 'score', range: spread}),
     ...tasks.map((t) => column('task:' + t.task, t.task, taskScores.filter((s) => s.task === t.task), (r) => num(r.score), percent,
       {source: 'task_scores', field: 'score', where: 'task=' + t.task + '&', range: spread, from: 0})),
-    column('mix', 'Blended price', models, mix, usd, {source: 'models', field: 'mix'}),
-    column('mem', 'Min. memory', hw, (r) => num(r.min_memory_gb), gb, {source: 'hardware', field: 'min_memory_gb'})];
+    price('in', 'Input price', 'input_price'),
+    price('out', 'Output price', 'output_price'),
+    column('mem', 'Min. memory', hw, (r) => num(r.min_memory_gb), gb, {source: 'hardware', field: 'min_memory_gb'})]};
+};
+const missing = (c, r) => ['eci', 'in', 'out'].includes(c.key) ? 'Unverified' : c.key === 'mem' ? (r.type === 'Proprietary' ? 'API only' : 'Unverified') : '—';
+
+dash.draw('scores', (el) => {
+  const {bad, models, cols} = scoreColumns();
+  if (bad) return waiting(el, bad);
   const by = cols.find((c) => c.key === S.col) || cols[0];
   const rows = picked(models).sort((a, b) => {
     const p = by.get(a.model), q = by.get(b.model);
@@ -212,17 +223,15 @@ dash.draw('scores', (el) => {
   // Start with the top rows, unless that would hide only one or two.
   const short = !S.all && rows.length > TOP + 2;
   (short ? rows.slice(0, TOP) : rows).forEach((r) => {
-    const tr = node('tr'), first = node('td'), sw = node('i', 'sl-sw'), b = node('button', 'sl-open sl-model', r.model);
+    const tr = node('tr'), first = node('td'), b = node('button', 'sl-open sl-model', r.model);
     const isOpen = S.open === r.model;
     tr.dataset.key = r.model;
-    sw.style.background = color(r.type); sw.title = r.type;
     b.type = 'button'; b.dataset.model = r.model; b.onclick = () => openModel(r.model);
     b.setAttribute('aria-expanded', String(isOpen)); if (isOpen) b.setAttribute('aria-controls', 'model-detail');
-    first.append(sw, b, released(r));
+    first.append(pick(r), b, released(r));
     tr.append(first, ...cols.map((c) => {
       const v = c.get(r.model);
-      const none = c.key === 'eci' || c.key === 'mix' ? 'Unverified' : c.key === 'mem' ? (r.type === 'Proprietary' ? 'API only' : 'Unverified') : '—';
-      const td = mark(node('td', v === null ? 'sl-num sl-unk' : 'sl-num', v === null ? none : c.fmt(v)), c.source, c.field, c.where + 'model=' + r.model);
+      const td = mark(node('td', v === null ? 'sl-num sl-unk' : 'sl-num', v === null ? missing(c, r) : c.fmt(v)), c.source, c.field, c.where + 'model=' + r.model);
       if (v !== null && c.bar) {
         td.classList.add('sl-fill');
         td.style.setProperty('--w', c.bar(v) + '%'); td.style.setProperty('--c', color(r.type));
@@ -249,7 +258,106 @@ dash.draw('scores', (el) => {
   const left = el.querySelector('.sl-wrap')?.scrollLeft || 0;
   el.replaceChildren(...out);
   wrap.scrollLeft = left;
+  syncPicks();
 });
+
+// Comparison: tick models in the score table, then open them side by side.
+const pick = (r) => {
+  const label = node('label', 'sl-pick'), box = node('input');
+  box.type = 'checkbox'; box.dataset.model = r.model; box.setAttribute('aria-label', 'Compare ' + r.model);
+  box.style.setProperty('--c', color(r.type));
+  box.onchange = () => setCompare(box.checked ? [...S.compare, r.model] : S.compare.filter((m) => m !== r.model));
+  label.append(box);
+  return label;
+};
+const syncPicks = () => document.querySelectorAll('.sl-pick input').forEach((box) => {
+  box.checked = S.compare.includes(box.dataset.model);
+  box.disabled = !box.checked && S.compare.length >= MAX_COMPARE;
+  box.parentElement.title = box.disabled ? `You can compare up to ${MAX_COMPARE} models` : 'Compare ' + box.dataset.model;
+});
+const setCompare = (names) => {
+  S.compare = names;
+  syncPicks();
+  dash.draw('compare-bar'); dash.draw('compare');
+};
+const compareDialog = document.getElementById('compare');
+const button = (cls, text, click) => { const b = node('button', cls, text); b.type = 'button'; b.onclick = click; return b; };
+
+dash.draw('compare-bar', (el) => {
+  const n = S.compare.length;
+  el.hidden = !n;
+  if (!n) return el.replaceChildren();
+  const go = button('sl-btn sl-go', n < 2 ? 'Select 1 more' : `Compare ${n} models`, () => { dash.draw('compare'); compareDialog.showModal(); });
+  go.disabled = n < 2;
+  const chips = node('div', 'sl-chips');
+  chips.append(...S.compare.map((m) => {
+    const b = button('sl-btn sl-chip', m + ' ×', () => { setCompare(S.compare.filter((o) => o !== m)); (el.querySelector('.sl-chip') || document.querySelector('.sl-pick input'))?.focus({preventScroll: true}); });
+    b.setAttribute('aria-label', 'Remove ' + m + ' from the comparison');
+    return b;
+  }));
+  const clear = button('sl-btn', 'Clear', () => { setCompare([]); document.querySelector('.sl-pick input')?.focus({preventScroll: true}); });
+  el.replaceChildren(chips, go, clear);
+});
+
+dash.draw('compare', (el) => {
+  const {bad, models, cols} = scoreColumns();
+  if (bad) return waiting(el, bad);
+  const rows = S.compare.map((m) => models.find((r) => r.model === m)).filter(Boolean);
+  if (rows.length < 2) { if (compareDialog.open) compareDialog.close(); return el.replaceChildren(); }
+  const table = node('table', 'sl-table sl-compare'), thead = node('thead'), head = node('tr');
+  head.append(node('th', '', 'Model'), ...rows.map((r) => {
+    const th = node('th'), sw = node('i', 'sl-sw'), x = button('sl-x', '×', () => {
+      setCompare(S.compare.filter((m) => m !== r.model));
+      if (compareDialog.open) el.querySelector('.sl-x').focus();
+    });
+    th.scope = 'col'; sw.style.background = color(r.type); x.setAttribute('aria-label', 'Remove ' + r.model);
+    th.append(x, sw, r.model);
+    return th;
+  }));
+  table.style.setProperty('--n', rows.length);
+  thead.append(head);
+  const group = (title, lines) => {
+    const body = node('tbody'), tr = node('tr', 'sl-group'), th = node('th', '', title), rest = node('td');
+    th.scope = 'rowgroup'; rest.colSpan = rows.length;
+    tr.append(th, rest); body.append(tr, ...lines);
+    return body;
+  };
+  const line = (name, cells) => { const tr = node('tr'), th = node('th', '', name); th.scope = 'row'; tr.append(th, ...cells); return tr; };
+  // Bold the best published value, unless every published value looks the same.
+  const values = (name, get, fmt, best, none, extra) => {
+    const vs = rows.map(get), known = vs.filter((v) => v !== null);
+    const top = known.length > 1 && new Set(known.map(fmt)).size > 1 ? fmt(best(known)) : null;
+    return line(name, rows.map((r, i) => {
+      const v = vs[i], td = node('td', v === null ? 'sl-unk' : ''), text = node(v !== null && fmt(v) === top ? 'b' : 'span', '', v === null ? none(r) : fmt(v));
+      td.append(text);
+      if (v !== null && extra) extra(td, r, v);
+      return td;
+    }));
+  };
+  const scored = (c) => values(c.name, (r) => c.get(r.model), c.fmt, d3.max, (r) => missing(c, r), (td, r, v) => {
+    td.classList.add('sl-fill');
+    td.style.setProperty('--w', c.bar(v) + '%'); td.style.setProperty('--c', color(r.type));
+    const e = c.range(r.model); if (e) td.append(node('span', 'sl-range', e));
+  });
+  const priced = (name, get) => values(name, get, usd, d3.min, () => 'Unverified');
+  const text = (name, get) => line(name, rows.map((r) => get(r)));
+  const mem = cols.find((c) => c.key === 'mem');
+  table.append(thead,
+    group('Scores', cols.filter((c) => c.range).map(scored)),
+    group('Price per 1M tokens', [priced('Input', (r) => num(r.input_price)), priced('Output', (r) => num(r.output_price)), priced('Blended (3:1)', mix)]),
+    group('Specifications', [
+      text('Context', (r) => cell(r.context || 'Unverified')),
+      text('Min. memory', (r) => { const v = mem.get(r.model); return cell(v === null ? missing(mem, r) : mem.fmt(v), v === null ? 'sl-unk' : ''); }),
+      text('Released', (r) => { const td = node('td'); td.append(released(r)); return td; }),
+      text('Provider', (r) => cell(r.vendor)),
+      text('Type', (r) => cell(r.type)),
+      text('License', (r) => cell(r.license || 'Unverified')),
+      text('Notes', (r) => cell(r.note || '—'))]),
+    group('Availability', [['Hong Kong', 'hk'], ['China', 'cn'], ['South Korea', 'kr'], ['Japan', 'jp']].map(([name, k]) => text(name, (r) => region(r[k])))));
+  el.replaceChildren(table);
+});
+compareDialog.querySelector('.sl-close').onclick = () => compareDialog.close();
+compareDialog.onclick = (e) => { if (e.target === compareDialog) compareDialog.close(); };
 dash.draw('task-notes', (el) => {
   const g = dash.data('tasks');
   if (waiting(el, g)) return;
@@ -287,7 +395,7 @@ dash.draw('scatter', (el) => {
   let shown = null, before = null;
   const show = (r) => {
     shown = r;
-    tip.replaceChildren(...[r.model, `ECI ${r.y.toFixed(1)} · blended price ${usd(r.x)}`, r.type, 'Select for details'].map((t, i) => {
+    tip.replaceChildren(...[r.model, `ECI ${r.y.toFixed(1)} · blended price ${usd(r.x)}`, inOut(r), r.type, 'Select for details'].map((t, i) => {
       const d = document.createElement('div'); d.textContent = t; if (!i) d.style.fontWeight = 600; return d;
     }));
     tip.hidden = false;
