@@ -71,10 +71,14 @@ th[aria-sort="ascending"] .sl-sort,th[aria-sort="descending"] .sl-sort{color:var
 .sl-all{margin-top:12px}
 .sl-scores td,.sl-scores th{padding:6px 10px;vertical-align:middle}
 .sl-scores td:first-child{min-width:150px;max-width:210px}
-.sl-scores .sl-sw{float:left;margin:7px 8px 0 0}
+.sl-scores .sl-sw{float:left;margin:3px 8px 0 0}
 .sl-model{display:block;overflow:hidden;min-height:24px;scroll-margin-top:16px}
 .sl-date{display:block;overflow:hidden;font-size:12px;line-height:1.3;color:var(--color-fg-muted)}
-.sl-scores .sl-date{padding-left:18px}
+.sl-scores .sl-date{padding-left:18px;font-size:11px;line-height:12px}
+.sl-scores td:first-child{padding-top:4px;padding-bottom:4px}
+.sl-scores .sl-model{min-height:0;line-height:16px;text-underline-offset:2px}
+.sl-scores .sl-model::after{content:"";position:absolute;inset:0}
+.sl-scores .sl-model:focus-visible{outline-offset:-1px}
 .sl-fill{position:relative;min-width:86px}
 .sl-fill::before{content:"";position:absolute;inset:4px 4px 4px auto;width:calc(100% - 8px);background:linear-gradient(to left,color-mix(in srgb,var(--c) 26%,transparent) var(--w),transparent var(--w));border-radius:3px}
 .sl-table td.sl-drop{position:static;max-width:none;padding:4px 0}
@@ -91,6 +95,7 @@ th[aria-sort="ascending"] .sl-sort,th[aria-sort="descending"] .sl-sort{color:var
 .sl-kpis .sl-card + .sl-card{border-top:1px solid var(--color-border-line);border-radius:0}
 .sl-kpis .sl-big{grid-area:1/2/3/3;align-self:center;font-size:24px}
 .sl-scores td,.sl-scores th{padding:6px}
+.sl-scores td:first-child{padding-top:4px;padding-bottom:4px}
 .sl-scores td:first-child,.sl-scores th:first-child{min-width:128px;max-width:140px}
 }
 .sl-setups .sl-sub{margin:0 0 8px}
