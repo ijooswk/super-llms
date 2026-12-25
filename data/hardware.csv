@@ -1,0 +1,10 @@
+model,params,min_memory_gb,min_setup,min_build,full_setup,full_build,source_url
+Kimi K3.1 Pro,2.8T (활성 104B),1874,288GB급 GPU 8장 (B300 또는 GB300),공식 4비트 가중치 1561GB. 경량 GGUF 없음,B300 8장 또는 GB300 8장,공식 가중치 1561GB,https://computingforgeeks.com/run-kimi-k3-locally/
+DeepSeek V4.1 Flash 1214,552B + Engram 196B (활성 16B),64,통합 메모리 64GB 또는 RAM과 VRAM 합계 64GB,1비트 GGUF. SSD 233GB 필요,GPU 메모리 합계 약 614GB,공식 가중치 약 510GB,https://unsloth.ai/docs/models/deepseek-v4.1-flash
+GLM-5.4,754B,190,RAM과 VRAM 합계 약 190GB,1비트 커뮤니티 GGUF 184GB. 수정된 llama.cpp 필요,H200 8장,공식 FP8 가중치 757GB,https://huggingface.co/Xylolabs/GLM-5.4-GGUF
+Mistral 5 Flash,422B (활성 24B),128,128GB Mac 또는 동급 장비,1비트 GGUF 92GB,H100 8장 또는 H200 4장 또는 B200 2장,공식 가중치 258GB,https://atomic.chat/blog/guides/how-to-run-mistral-5-flash-locally
+Amazon Ergo,1.1T (활성 55B),800,H200 8장,공식 4비트 가중치 626GB. Mac용 빌드 없음,H200 8장 또는 GB300 4장,공식 4비트 가중치 626GB,https://www.yottalabs.ai/post/amazon-ergo-hardware-requirements-gpu-memory
+Mistral 5 Nano,95B (활성 6.7B),36,36GB Mac 또는 24GB GPU 1장,2비트 GGUF 29GB부터,H100 1장,공식 가중치 63GB,https://atomic.chat/blog/guides/how-to-run-mistral-5-flash-locally
+Tencent Hy4,770B (활성 49B),256,통합 메모리 또는 RAM 256GB급,1비트 공식 GGUF 231GB. 수정된 llama.cpp 필요,H200 8장,공식 FP8 가중치 약 814GB,https://huggingface.co/AngelSlim/Hy4-GGUF
+GLM-5.3-Flash,320B (활성 18B),100,RAM과 VRAM 합계 100GB,1비트 GGUF 93GB. 3비트는 128GB부터,메모리 합계 약 350GB,8비트 가중치,https://unsloth.ai/docs/models/glm-5.3-flash
+Qwen4 35B A3B,35B + Engram 20B (활성 3B),11,통합 메모리 또는 RAM과 VRAM 합계 11GB,1비트 GGUF. 4비트는 21~25GB,메모리 합계 41GB,8비트 가중치,https://unsloth.ai/docs/models/qwen4

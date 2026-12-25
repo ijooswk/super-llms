@@ -1,0 +1,47 @@
+# Super LLMs
+
+상용 LLM과 오픈 웨이트 LLM의 성능, 비용, 지역별 사용 가능 여부, 최소 하드웨어를 비교하는 정적 페이지입니다.
+
+데이터 수집일은 `data/models.csv`의 `checked` 열에 있습니다.
+
+## 구성
+
+| 경로 | 내용 |
+| --- | --- |
+| `index.html`, `assets/` | 정적 페이지. 빌드 과정 없음 |
+| `data/models.csv` | 모델별 ECI 점수와 90% 구간, 토큰 가격, 라이선스, 지역별 상태 |
+| `data/hardware.csv` | 오픈 웨이트 모델의 최소 메모리와 구성, 출처 |
+| `data/regions.csv` | 공급사 API의 홍콩·중국·한국·일본 지원 여부와 출처 |
+| `scripts/validate.py` | 데이터 검증. 갱신 후 커밋 전에 실행 |
+
+## 로컬 실행
+
+```bash
+python3 -m http.server 8000
+```
+
+http://localhost:8000 에서 확인합니다.
+
+## 데이터 기준
+
+- `index`, `low`, `high`: Epoch Capabilities Index 점수와 90% 신뢰구간
+- `input_price`, `output_price`: 100만 토큰당 달러
+- 빈 값: 확인하지 못한 항목. 추정값을 넣지 않음
+- `자체 구동`: 가중치를 내려받아 운영 가능. 라이선스 및 법률 적합성은 별도 확인 필요
+- `리전 있음`: 공급사 리전은 있으나 해당 모델의 제공 여부는 미확인
+- 동급 모델: ECI 차이 3점 이내
+- `min_memory_gb`: 공개된 가장 작은 빌드의 실행 하한. 속도와 품질을 보장하지 않음
+
+## 출처
+
+- 성능 지수: Epoch AI, Epoch Capabilities Index, https://epoch.ai/eci (CC BY 4.0). 표시할 때 소수점 첫째 자리로 반올림
+- Gemini 가격: https://aistudio.google.com/docs/pricing
+- Claude 가격: https://bearly.ai/guides/claude-api-pricing (2차 출처)
+- OpenAI 가격: https://bearly.ai/guides/openai-api-pricing, https://justpricing.com/openai-api-pricing (2차 출처)
+- DeepSeek 가격: https://atomicagent.io/blog/deepseek-v4-1-flash-1214/ (2차 출처)
+- Mistral 가격·라이선스: https://technspire.com/en/blog/mistral-5-is-open-weight-until-the-group-earns-1-billion
+- Kimi·Qwen·GLM 가격, Alibaba 리전: https://agentpedia.codes/blog/where-to-run-deepseek-kimi-qwen-glm-api-providers (2차 출처)
+- 가중치 공개 여부: 각 공급사의 Hugging Face 저장소
+- Amazon Ergo 가격: https://huggingface.co/Amazon-FMR/Ergo
+- 하드웨어: `data/hardware.csv`의 `source_url`
+- 지역 정책: `data/regions.csv`의 `source_url`

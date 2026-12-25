@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super LLMs</title>
+<meta name="description" content="상용 및 오픈 웨이트 LLM의 성능, 비용, 지역 가용성, 최소 하드웨어 비교">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<main class="page">
+<div class="sl" lang="ko">
+  <header id="top">
+    <h1 class="sl-h1">Super LLMs</h1>
+    <p class="sl-p">종합 1위는 <b data-draw="lead" data-source="leaders" data-field="top_model" data-row="0">—</b>, 오픈 웨이트 1위는 <b data-draw="lead" data-source="leaders" data-field="open_model" data-row="0">—</b>이며 두 모델의 격차는 <b data-draw="lead" data-source="leaders" data-field="gap" data-row="0">—</b>점입니다.</p>
+    <p class="sl-sub">Epoch Capabilities Index(ECI) 기준. 점수 차이가 작은 모델은 신뢰구간이 겹치므로 우열을 단정할 수 없습니다. 수집일 <span data-draw="asof" data-source="models" data-field="checked">—</span></p>
+  </header>
+
+  <section class="sl-kpis" id="kpis">
+    <div class="sl-card" id="kpi-top" data-embeddable>
+      <p class="sl-sub">종합 1위</p>
+      <div class="sl-big" data-draw="lead" data-source="leaders" data-field="top_index" data-row="0">—</div>
+      <div class="sl-name" data-draw="lead" data-source="leaders" data-field="top_model" data-row="0">—</div>
+    </div>
+    <div class="sl-card" id="kpi-open" data-embeddable>
+      <p class="sl-sub">오픈 웨이트 1위</p>
+      <div class="sl-big" data-draw="lead" data-source="leaders" data-field="open_index" data-row="0">—</div>
+      <div class="sl-name" data-draw="lead" data-source="leaders" data-field="open_model" data-row="0">—</div>
+    </div>
+    <div class="sl-card" id="kpi-value" data-embeddable>
+      <p class="sl-sub">100만 토큰당 5달러 미만 1위</p>
+      <div class="sl-big" data-draw="lead" data-source="leaders" data-field="value_index" data-row="0">—</div>
+      <div class="sl-name"><span data-draw="lead" data-source="leaders" data-field="value_model" data-row="0">—</span> · 혼합 단가 <span data-draw="lead" data-source="leaders" data-field="value_cost" data-row="0">—</span></div>
+    </div>
+  </section>
+
+  <div class="sl-bar" id="filters" role="group" aria-label="모델 필터">
+    <button type="button" class="sl-btn" data-sl-type="" aria-pressed="true">전체</button>
+    <button type="button" class="sl-btn" data-sl-type="상용" aria-pressed="false">상용</button>
+    <button type="button" class="sl-btn" data-sl-type="오픈 웨이트" aria-pressed="false">오픈 웨이트</button>
+    <select class="dash-select sl-region" aria-label="사용 지역">
+      <option value="">모든 지역</option>
+      <option value="hk">홍콩에서 사용 가능</option>
+      <option value="cn">중국에서 사용 가능</option>
+      <option value="kr">한국에서 사용 가능</option>
+      <option value="jp">일본에서 사용 가능</option>
+    </select>
+  </div>
+
+  <section class="sl-card" id="chart-index" data-embeddable>
+    <h2 class="sl-h2">성능 지수</h2>
+    <p class="sl-sub">점은 ECI 점수, 막대는 90% 신뢰구간입니다. 모델을 누르면 동급 모델과 최소 하드웨어가 표시됩니다.</p>
+    <div class="sl-legend">
+      <span class="sl-key"><i class="sl-sw" data-sl-c="상용"></i>상용</span>
+      <span class="sl-key"><i class="sl-sw" data-sl-c="오픈 웨이트"></i>오픈 웨이트</span>
+      <span class="sl-key"><i class="sl-sw" data-sl-c="공개 여부 미확인"></i>공개 여부 미확인</span>
+    </div>
+    <div class="sl-bars" data-draw="bars" data-source="models equivalents hardware"></div>
+  </section>
+
+  <section class="sl-card" id="chart-cost" data-embeddable>
+    <h2 class="sl-h2">성능 대비 비용</h2>
+    <p class="sl-sub">가로축은 입력과 출력을 3:1로 섞은 100만 토큰당 단가(달러, 로그 눈금)입니다. 왼쪽 위일수록 유리하며, 이름은 같은 단가에서 점수가 가장 높은 모델에만 표시됩니다. 점수나 가격이 확인되지 않은 모델은 제외했습니다.</p>
+    <div class="sl-legend">
+      <span class="sl-key"><i class="sl-sw" data-sl-c="상용"></i>상용</span>
+      <span class="sl-key"><i class="sl-sw" data-sl-c="오픈 웨이트"></i>오픈 웨이트</span>
+      <span class="sl-key"><i class="sl-sw" data-sl-c="공개 여부 미확인"></i>공개 여부 미확인</span>
+    </div>
+    <div class="sl-scatter" data-draw="scatter" data-source="models"></div>
+  </section>
+
+  <section class="sl-card" id="table-models">
+    <h2 class="sl-h2">모델 비교표</h2>
+    <p class="sl-sub">모델명을 누르면 상세가 열리고, 밑줄 있는 열 이름을 누르면 정렬됩니다. 토큰 가격은 100만 토큰당 달러입니다.</p>
+    <div class="sl-wrap">
+      <table class="sl-table" data-source="models" data-row-key="model">
+        <thead><tr>
+          <th data-field="model">모델</th>
+          <th data-field="vendor">공급사</th>
+          <th data-field="type">구분</th>
+          <th class="sl-num" data-field="index" data-sl-sort="index" aria-sort="descending"><button type="button" class="sl-sort">지수</button></th>
+          <th class="sl-num" data-field="mix" data-sl-sort="mix" aria-sort="none"><button type="button" class="sl-sort">혼합 단가</button></th>
+          <th class="sl-num" data-field="input_price" data-sl-sort="input_price" aria-sort="none"><button type="button" class="sl-sort">입력</button></th>
+          <th class="sl-num" data-field="output_price" data-sl-sort="output_price" aria-sort="none"><button type="button" class="sl-sort">출력</button></th>
+          <th data-field="context">컨텍스트</th>
+          <th class="sl-num" data-source="hardware" data-field="min_memory_gb" data-sl-sort="min_memory_gb" aria-sort="none"><button type="button" class="sl-sort">최소 메모리</button></th>
+          <th data-field="hk">홍콩</th>
+          <th data-field="cn">중국</th>
+          <th data-field="kr">한국</th>
+          <th data-field="jp">일본</th>
+          <th data-field="license">라이선스</th>
+          <th data-field="note">비고</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sl-card" id="table-regions" data-embeddable>
+    <h2 class="sl-h2">공급사 API 지역 정책</h2>
+    <p class="sl-sub">공급사가 직접 제공하는 API 기준입니다.</p>
+    <div class="sl-wrap">
+      <table class="sl-table" data-source="regions" data-row-key="provider">
+        <thead><tr>
+          <th data-field="provider">공급사</th>
+          <th data-field="hk">홍콩</th>
+          <th data-field="cn">중국</th>
+          <th data-field="kr">한국</th>
+          <th data-field="jp">일본</th>
+          <th data-field="basis">근거</th>
+          <th data-field="source_url">출처</th>
+        </tr></thead>
+        <tbody data-draw="region-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="sl-card" id="method">
+    <summary class="sl-name">용어와 데이터 기준</summary>
+    <ul class="sl-list">
+      <li>자체 구동: 가중치를 내려받아 직접 운영할 수 있다는 뜻입니다. 공급사 API의 지역 지원이나 법률·라이선스 적합성을 뜻하지 않습니다.</li>
+      <li>리전 있음: 해당 지역에 공급사 리전이 있다는 뜻이며, 개별 모델의 제공 여부는 확인되지 않았습니다.</li>
+      <li>지역 필터의 사용 가능에는 지원, 리전 있음, 자체 구동이 포함됩니다.</li>
+      <li>동급 모델: ECI 차이가 3점 이내인 모델입니다. 종합 점수만 비교하며 코딩, 언어, 도구 사용 등 개별 능력의 동등함을 뜻하지 않습니다.</li>
+      <li>최소 메모리: 공개된 가장 작은 빌드를 실행하는 데 필요한 메모리입니다. 실행이 가능한 하한이며 업무에 적합한 속도나 품질을 보장하지 않습니다. 지수는 양자화된 빌드에서 측정한 값이 아닙니다.</li>
+      <li>혼합 단가: (입력 단가 × 3 + 출력 단가) ÷ 4. 모델마다 사용하는 토큰 수가 달라 실제 작업 비용과 다를 수 있습니다.</li>
+      <li>점수가 미확인인 모델은 Epoch AI가 아직 지수를 공개하지 않은 모델입니다.</li>
+      <li>Gemini 가격은 Google 공식 가격표, 그 외 가격은 공급사 문서와 2차 가격 비교 자료에서 확인했습니다. 계약 전 공급사 가격표를 확인해야 합니다.</li>
+      <li>오픈 웨이트 여부는 Hugging Face 저장소와 공급사 자료로 확인했습니다.</li>
+    </ul>
+  </details>
+</div>
+<footer class="foot">성능 지수: <a href="https://epoch.ai/eci">Epoch AI, Epoch Capabilities Index</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), 소수점 첫째 자리로 반올림. AI의 도움을 받아 공개 자료를 정리한 페이지이며 오류가 있을 수 있습니다. 도입 결정 전에 공급사 자료를 확인하십시오.</footer>
+</main>
+<script src="assets/d3.min.js"></script>
+<script src="assets/runtime.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

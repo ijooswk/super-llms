@@ -1,0 +1,5 @@
+provider,hk,cn,kr,jp,basis,source_url
+Anthropic,미지원,미지원,지원,지원,2026-11-12 시행 정책. 클라우드·리셀러 경유 사용에도 적용되며 미지원 지역 법인과 그 과반 지배 법인도 제외,https://www.anthropic.com/legal/supported-regions
+OpenAI API,미지원,미지원,지원,지원,공식 지원 국가 목록 기준. 목록에 없는 지역은 미지원,https://help.openai.com/en/articles/5347006-openai-api-supported-countries-and-territories
+Google Gemini API,미지원,미지원,지원,지원,2026-11-02 저장본 기준. 목록 외 지역에는 Gemini Enterprise Agent Platform 이용을 안내,https://ai.google.dev/gemini-api/docs/available-regions
+Alibaba Model Studio,리전 있음,리전 있음,미확인,리전 있음,홍콩·베이징·도쿄 리전 운영. 2차 출처 기준,https://agentpedia.codes/blog/where-to-run-deepseek-kimi-qwen-glm-api-providers
