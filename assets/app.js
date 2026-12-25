@@ -2,28 +2,28 @@
 const S = {type: '', region: '', sort: 'index', dir: -1, open: ''};
 const BAND = 3;
 const mix = (r) => r.input_price === null || r.output_price === null ? null : (3 * r.input_price + +r.output_price) / 4;
-const score = (v) => num(v) === null ? '미확인' : (+v).toFixed(1);
+const score = (v) => num(v) === null ? 'Unverified' : (+v).toFixed(1);
 const byScore = (a, b) => (num(b.index) ?? -1) - (num(a.index) ?? -1);
 const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
-const OK = ['지원', '리전 있음', '자체 구동'];
-const color = (t) => t === '상용' ? dash.colors[0] : t === '오픈 웨이트' ? dash.colors[1] : 'var(--cds-chart-muted)';
-const usd = (v) => v === null ? '미확인' : '$' + (v < 1 && Math.round(v * 1000) % 10 ? v.toFixed(3) : v.toFixed(2));
+const OK = ['Supported', 'Region available', 'Self-host'];
+const color = (t) => t === 'Proprietary' ? dash.colors[0] : t === 'Open-weight' ? dash.colors[1] : 'var(--cds-chart-muted)';
+const usd = (v) => v === null ? 'Unverified' : '$' + (v < 1 && Math.round(v * 1000) % 10 ? v.toFixed(3) : v.toFixed(2));
 const picked = (rows) => rows.filter((r) => (!S.type || r.type === S.type) && (!S.region || OK.includes(r[S.region])));
 const message = (el, text) => { const p = document.createElement('p'); p.className = 'sl-sub'; p.textContent = text; el.replaceChildren(p); };
 const waiting = (el, g) => {
   if (g.status === 'ok') return false;
-  if (g.status === 'error') message(el, '데이터를 불러오지 못했습니다.'); else el.replaceChildren();
+  if (g.status === 'error') message(el, 'Could not load the data.'); else el.replaceChildren();
   return true;
 };
 
 dash.calc('leaders', {
-  title: '선두 모델',
-  description: '전체, 오픈 웨이트, 과제당 2달러 미만에서 지수가 가장 높은 모델과 격차',
+  title: 'Leading models',
+  description: 'Highest-index models overall, among open-weight models and under $5 per 1M tokens (blended), with the overall-to-open gap',
   inputs: ['models'],
   fn: (models) => {
     const best = (rows) => rows.filter((m) => num(m.index) !== null).sort(byScore)[0];
     const top = best(models);
-    const open = best(models.filter((m) => m.type === '오픈 웨이트'));
+    const open = best(models.filter((m) => m.type === 'Open-weight'));
     const value = best(models.filter((m) => mix(m) !== null && mix(m) < 5));
     if (!top || !open || !value) return [];
     const tied = models.filter((m) => score(m.index) === score(top.index)).sort(byScore).map((m) => m.model).join(' · ');
@@ -33,8 +33,8 @@ dash.calc('leaders', {
 });
 
 dash.calc('equivalents', {
-  title: '동급 및 오픈 웨이트 대안',
-  description: '모델별로 지수 차이가 작은 순서의 다른 모델. diff는 상대 모델의 지수에서 해당 모델의 지수를 뺀 값',
+  title: 'Comparable models and open-weight alternatives',
+  description: 'Other models for each model, ordered by smallest index difference. diff is the peer index minus the model index',
   inputs: ['models'],
   fn: (models) => models.filter((m) => num(m.index) !== null).flatMap((m) => models.filter((p) => p.model !== m.model && num(p.index) !== null)
     .map((p) => ({model: m.model, peer: p.model, peer_type: p.type, peer_cost: mix(p) ?? '', diff: p.index - m.index}))
@@ -72,42 +72,42 @@ const detail = (r) => {
   const peerRow = (e) => {
     const d = node('div', 'sl-peer');
     const b = node('button', 'sl-open', e.peer); b.type = 'button'; b.onclick = () => jumpTo(e.peer);
-    const v = node('span', 'sl-val'); v.append(mark(node('span', '', signed(e.diff)), 'equivalents', 'diff', 'model=' + e.model + '&peer=' + e.peer), '점');
+    const v = node('span', 'sl-val'); v.append(mark(node('span', '', signed(e.diff)), 'equivalents', 'diff', 'model=' + e.model + '&peer=' + e.peer), ' pts');
     const h = spec(e.peer);
-    const meta = [e.peer_type, '혼합 단가 ' + usd(num(e.peer_cost))];
-    if (h) meta.push('최소 ' + gb(h.min_memory_gb));
+    const meta = [e.peer_type, 'blended price ' + usd(num(e.peer_cost))];
+    if (h) meta.push('min. ' + gb(h.min_memory_gb));
     d.append(b, v, node('span', 'sl-meta', meta.join(' · ')));
     return d;
   };
   const cols = node('div', 'sl-cols');
 
   const same = node('section');
-  same.append(node('h3', 'sl-h3', '동급 모델 (±' + BAND + '점)'));
+  same.append(node('h3', 'sl-h3', 'Comparable models (±' + BAND + ' pts)'));
   const near = peers.filter((e) => Math.abs(e.diff) <= BAND).slice(0, 5);
-  same.append(...(near.length ? near.map(peerRow) : [node('p', 'sl-sub', num(r.index) === null ? '점수가 공개되지 않아 비교할 수 없습니다.' : BAND + '점 이내의 모델이 없습니다.')]));
+  same.append(...(near.length ? near.map(peerRow) : [node('p', 'sl-sub', num(r.index) === null ? 'No published score, so no comparison is available.' : 'No models within ' + BAND + ' points.')]));
 
   const open = node('section');
-  open.append(node('h3', 'sl-h3', '가장 가까운 오픈 웨이트'));
-  const free = peers.filter((e) => e.peer_type === '오픈 웨이트').slice(0, 3);
-  if (free.length && Math.abs(free[0].diff) > BAND) open.append(node('p', 'sl-sub', '동급 오픈 웨이트는 없습니다. 아래는 점수가 가장 가까운 모델입니다.'));
+  open.append(node('h3', 'sl-h3', 'Closest open-weight models'));
+  const free = peers.filter((e) => e.peer_type === 'Open-weight').slice(0, 3);
+  if (free.length && Math.abs(free[0].diff) > BAND) open.append(node('p', 'sl-sub', 'There are no comparable open-weight models. These have the closest scores.'));
   open.append(...free.map(peerRow));
-  if (!free.length) open.append(node('p', 'sl-sub', '점수가 공개되지 않아 비교할 수 없습니다.'));
+  if (!free.length) open.append(node('p', 'sl-sub', 'No published score, so no comparison is available.'));
 
   const hard = node('section');
-  hard.append(node('h3', 'sl-h3', '최소 하드웨어'));
+  hard.append(node('h3', 'sl-h3', 'Minimum hardware'));
   const h = spec(r.model);
   if (h) {
     const m = node('div', 'sl-mem'); m.append(mark(node('span', '', gb(h.min_memory_gb)), 'hardware', 'min_memory_gb', 'model=' + r.model));
     const dl = node('dl', 'sl-dl');
-    [['최소 구성', h.min_setup], ['최소 빌드', h.min_build], ['공식 정밀도', h.full_setup], ['가중치', h.full_build], ['파라미터', h.params]]
+    [['Minimum setup', h.min_setup], ['Smallest build', h.min_build], ['Official precision', h.full_setup], ['Weights', h.full_build], ['Parameters', h.params]]
       .forEach(([k, v]) => dl.append(node('dt', '', k), node('dd', '', v)));
     if (/^https:\/\//.test(h.source_url || '')) {
       const a = node('a', 'sl-link', new URL(h.source_url).hostname); a.href = h.source_url; a.target = '_blank'; a.rel = 'noopener';
-      const dd = node('dd'); dd.append(a); dl.append(node('dt', '', '출처'), dd);
+      const dd = node('dd'); dd.append(a); dl.append(node('dt', '', 'Source'), dd);
     }
     hard.append(m, dl);
-  } else if (hw.status === 'error') hard.append(node('p', 'sl-sub', '데이터를 불러오지 못했습니다.'));
-  else hard.append(node('p', 'sl-sub', r.type === '상용' ? 'API로만 제공되어 자체 구동할 수 없습니다. 자체 구동이 필요하면 가장 가까운 오픈 웨이트의 최소 메모리를 참고하십시오.' : '가중치 공개 여부가 확인되지 않아 하드웨어 요건을 표시할 수 없습니다.'));
+  } else if (hw.status === 'error') hard.append(node('p', 'sl-sub', 'Could not load the data.'));
+  else hard.append(node('p', 'sl-sub', r.type === 'Proprietary' ? 'Available only through an API, so it cannot be self-hosted. If you need to self-host, see the minimum memory of the closest open-weight models.' : 'Weight availability is unverified, so hardware requirements cannot be shown.'));
   cols.append(...(h ? [hard, same, open] : [same, open, hard]));
   box.append(cols);
   return box;
@@ -128,7 +128,7 @@ dash.draw('bars', (el) => {
   const g = dash.data('models');
   if (waiting(el, g)) return;
   const rows = picked(g.data).sort(byScore);
-  if (!rows.length) return message(el, '조건에 맞는 모델이 없습니다.');
+  if (!rows.length) return message(el, 'No models match the filters.');
   const at = d3.scaleLinear().domain([d3.min(g.data, (r) => num(r.low) ?? Infinity) - 1, d3.max(g.data, (r) => num(r.high) ?? 0) + 1]).range([0, 100]);
   el.replaceChildren(...rows.flatMap((r) => {
     const row = document.createElement('button'); row.type = 'button'; row.className = 'sl-row'; row.dataset.model = r.model;
@@ -142,7 +142,7 @@ dash.draw('bars', (el) => {
       range.style.left = at(+r.low) + '%'; range.style.width = (at(+r.high) - at(+r.low)) + '%'; range.style.background = color(r.type);
       dot.style.left = at(+r.index) + '%'; dot.style.background = color(r.type);
       track.append(range, dot);
-      track.title = `90% 구간 ${score(r.low)}–${score(r.high)}`;
+      track.title = `90% interval ${score(r.low)}–${score(r.high)}`;
     }
     const val = document.createElement('span'); val.className = 'sl-val'; val.textContent = num(r.index) === null ? '—' : score(r.index);
     val.dataset.source = 'models'; val.dataset.field = 'index'; val.dataset.where = 'model=' + r.model;
@@ -155,23 +155,23 @@ dash.draw('scatter', (el) => {
   const g = dash.data('models');
   if (waiting(el, g)) return;
   const rows = picked(g.data).filter((r) => mix(r) && num(r.index) !== null).map((r) => ({...r, x: mix(r), y: +r.index}));
-  if (!rows.length) return message(el, '조건에 맞는 모델이 없습니다.');
+  if (!rows.length) return message(el, 'No models match the filters.');
   const W = el.clientWidth || 340, H = 360, m = {t: 14, r: 14, b: 44, l: 34};
   const x = d3.scaleLog().domain([0.1, 25]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([150, 177]).range([H - m.b, m.t]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', '혼합 단가와 ECI 점수의 산점도. 값은 아래 비교표에 있습니다.');
+    .attr('aria-label', 'Scatter plot of blended price and ECI score. Values are in the comparison table below.');
   y.ticks(5).forEach((t) => {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.35em').attr('text-anchor', 'end').text(t);
   });
   [0.1, 0.3, 1, 3, 10].forEach((t) => svg.append('text').attr('x', x(t)).attr('y', H - m.b + 18).attr('text-anchor', 'middle').text('$' + t));
-  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('100만 토큰당 혼합 단가');
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Blended price per 1M tokens');
   const tip = document.createElement('div'); tip.className = 'sl-tip'; tip.hidden = true;
   let shown = null, before = null;
   const show = (r) => {
     shown = r;
-    tip.replaceChildren(...[r.model, `ECI ${r.y.toFixed(1)} · 혼합 단가 ${usd(r.x)}`, r.type, '누르면 상세 보기'].map((t, i) => {
+    tip.replaceChildren(...[r.model, `ECI ${r.y.toFixed(1)} · blended price ${usd(r.x)}`, r.type, 'Select for details'].map((t, i) => {
       const d = document.createElement('div'); d.textContent = t; if (!i) d.style.fontWeight = 600; return d;
     }));
     tip.hidden = false;
@@ -179,7 +179,7 @@ dash.draw('scatter', (el) => {
     tip.style.left = Math.max(0, Math.min(W - w, x(r.x) - w / 2)) + 'px';
     tip.style.top = (y(r.y) - h - 12 < 0 ? y(r.y) + 12 : y(r.y) - h - 12) + 'px';
   };
-  const shape = d3.symbol().size(95).type((r) => r.type === '상용' ? d3.symbolCircle : r.type === '오픈 웨이트' ? d3.symbolSquare : d3.symbolTriangle);
+  const shape = d3.symbol().size(95).type((r) => r.type === 'Proprietary' ? d3.symbolCircle : r.type === 'Open-weight' ? d3.symbolSquare : d3.symbolTriangle);
   svg.append('g').selectAll('path').data(rows).join('path').attr('d', shape)
     .attr('transform', (r) => `translate(${x(r.x)},${y(r.y)})`).style('fill', (r) => color(r.type)).style('stroke', 'var(--color-panel)');
   el.replaceChildren(svg.node(), tip);
@@ -205,12 +205,12 @@ dash.draw('scatter', (el) => {
 });
 
 const cell = (text, cls) => { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; return td; };
-const region = (v) => cell(v, v === '미지원' ? 'sl-no' : v === '미확인' ? 'sl-unk' : v === '지원' ? 'sl-yes' : '');
+const region = (v) => cell(v, v === 'Not supported' ? 'sl-no' : v === 'Unverified' ? 'sl-unk' : v === 'Supported' ? 'sl-yes' : '');
 
 dash.draw('rows', (el) => {
   const g = dash.data('models');
   const line = (text) => { const tr = document.createElement('tr'); const td = cell(text); td.colSpan = 15; tr.append(td); el.replaceChildren(tr); };
-  if (g.status === 'error') return line('데이터를 불러오지 못했습니다.');
+  if (g.status === 'error') return line('Could not load the data.');
   if (g.status !== 'ok') return el.replaceChildren();
   const hw = dash.data('hardware');
   const mem = new Map(hw.status === 'ok' ? hw.data.map((h) => [h.model, h.min_memory_gb]) : []);
@@ -219,7 +219,7 @@ dash.draw('rows', (el) => {
     if (p === null || q === null) return (p === null) - (q === null);
     return (p - q) * S.dir || byScore(a, b);
   });
-  if (!rows.length) return line('조건에 맞는 모델이 없습니다.');
+  if (!rows.length) return line('No models match the filters.');
   el.replaceChildren(...rows.map((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.model;
     const price = (k) => cell(usd(num(r[k])), num(r[k]) === null ? 'sl-num sl-unk' : 'sl-num');
@@ -227,7 +227,7 @@ dash.draw('rows', (el) => {
     const b = node('button', 'sl-open', r.model); b.type = 'button'; b.onclick = () => jumpTo(r.model); first.append(b);
     const need = num(r.min_memory_gb);
     tr.append(first, cell(r.vendor), cell(r.type), cell(score(r.index), num(r.index) === null ? 'sl-num sl-unk' : 'sl-num'), price('mix'), price('input_price'), price('output_price'),
-      cell(r.context), cell(need !== null ? gb(need) : r.type === '상용' ? 'API 전용' : '미확인', need !== null ? 'sl-num' : 'sl-num sl-unk'), region(r.hk), region(r.cn), region(r.kr), region(r.jp), cell(r.license), cell(r.note || '', r.note ? 'sl-long' : ''));
+      cell(r.context), cell(need !== null ? gb(need) : r.type === 'Proprietary' ? 'API only' : 'Unverified', need !== null ? 'sl-num' : 'sl-num sl-unk'), region(r.hk), region(r.cn), region(r.kr), region(r.jp), cell(r.license), cell(r.note || '', r.note ? 'sl-long' : ''));
     return tr;
   }));
 });
@@ -235,7 +235,7 @@ dash.draw('rows', (el) => {
 dash.draw('region-rows', (el) => {
   const g = dash.data('regions');
   if (g.status !== 'ok') {
-    if (g.status === 'error') { const tr = document.createElement('tr'); const td = cell('데이터를 불러오지 못했습니다.'); td.colSpan = 7; tr.append(td); el.replaceChildren(tr); }
+    if (g.status === 'error') { const tr = document.createElement('tr'); const td = cell('Could not load the data.'); td.colSpan = 7; tr.append(td); el.replaceChildren(tr); }
     else el.replaceChildren();
     return;
   }
