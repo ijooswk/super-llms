@@ -251,6 +251,72 @@ dash.draw('region-rows', (el) => {
   }));
 });
 
+const benches = () => {
+  const g = dash.data('benchmarks');
+  return {...g, data: g.status === 'ok' ? g.data.slice().sort((a, b) => (num(b.difficulty) ?? -1) - (num(a.difficulty) ?? -1)) : []};
+};
+dash.draw('bench-count', (el) => { const g = benches(); el.textContent = g.data.length || '—'; });
+dash.draw('bench-asof', (el) => { const g = benches(); el.textContent = g.data.length ? d3.max(g.data, (r) => r.checked) : '—'; });
+dash.draw('bench-rows', (el) => {
+  const g = benches();
+  if (g.status === 'error') { const tr = document.createElement('tr'); const td = cell('Could not load the data.'); td.colSpan = 3; tr.append(td); return el.replaceChildren(tr); }
+  el.replaceChildren(...g.data.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.benchmark;
+    const d = num(r.difficulty);
+    tr.append(cell(r.benchmark), cell(r.run_by), cell(d === null ? 'Not published' : d.toFixed(1), d === null ? 'sl-num sl-unk' : 'sl-num'));
+    return tr;
+  }));
+});
+dash.draw('strip', (el) => {
+  const g = benches(), models = dash.data('models');
+  if (waiting(el, g)) return;
+  const rows = g.data.filter((r) => num(r.difficulty) !== null).map((r) => ({...r, d: +r.difficulty}));
+  const W = el.clientWidth || 340, R = 5, step = 2 * R + 1, m = {t: 26, r: 14, b: 44, l: 14};
+  const x = d3.scaleLinear().domain([d3.min(rows, (r) => r.d) - 5, d3.max(rows, (r) => r.d) + 5]).range([m.l, W - m.r]);
+  // Stack dots that would overlap, one lane per group.
+  let top = m.t;
+  const lanes = ['Epoch AI', 'Benchmark creator', 'Model developer'].map((name) => {
+    const dots = rows.filter((r) => r.run_by === name).sort((a, b) => a.d - b.d), ends = [];
+    dots.forEach((r) => { let k = ends.findIndex((e) => x(r.d) - e >= step); if (k < 0) k = ends.length; ends[k] = x(r.d); r.level = k; });
+    const base = top + 24 + Math.max(1, ends.length) * step;
+    dots.forEach((r) => { r.px = x(r.d); r.py = base - R - 1 - r.level * step; });
+    const lane = {name, count: g.data.filter((r) => r.run_by === name).length, top, base};
+    top = base + 16;
+    return lane;
+  });
+  const H = top - 16 + m.b, floor = H - m.b;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Benchmarks by estimated difficulty, grouped by who ran them. Values are in the table below.');
+  const scores = models.status === 'ok' ? models.data.map((r) => num(r.index)).filter((v) => v !== null) : [];
+  if (scores.length) {
+    const [a, b] = d3.extent(scores);
+    svg.append('rect').attr('x', x(a)).attr('width', x(b) - x(a)).attr('y', m.t - 6).attr('height', floor - m.t + 6).style('fill', 'var(--color-fg)').style('opacity', .08);
+    svg.append('text').attr('x', x(b)).attr('y', m.t - 12).attr('text-anchor', 'end').text(`Models on this page: ${a.toFixed(1)}–${b.toFixed(1)}`);
+  }
+  lanes.forEach((l) => {
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', l.base).attr('y2', l.base).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('text').attr('x', m.l).attr('y', l.top + 14).style('fill', 'var(--color-fg)').text(`${l.name} (${l.count})`);
+  });
+  x.ticks(W < 500 ? 4 : 8).forEach((t) => svg.append('text').attr('x', x(t)).attr('y', floor + 18).attr('text-anchor', 'middle').text(t));
+  svg.append('text').attr('x', W / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Estimated difficulty (ECI points), harder to the right');
+  const dots = svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => r.px).attr('cy', (r) => r.py).attr('r', R)
+    .style('fill', 'var(--color-fg-muted)');
+  const tip = document.createElement('div'); tip.className = 'sl-tip'; tip.hidden = true;
+  const hide = () => { tip.hidden = true; dots.style('fill', 'var(--color-fg-muted)'); };
+  svg.on('pointermove pointerdown', (e) => {
+    const [px, py] = d3.pointer(e, svg.node());
+    const r = d3.least(rows, (p) => Math.hypot(p.px - px, p.py - py));
+    if (!r || Math.hypot(r.px - px, r.py - py) > 24) return hide();
+    dots.style('fill', (p) => p === r ? 'var(--color-fg)' : 'var(--color-fg-muted)');
+    tip.replaceChildren(...[r.benchmark, 'Difficulty ' + r.d.toFixed(1), 'Run by: ' + r.run_by].map((t, i) => { const d = node('div', '', t); if (!i) d.style.fontWeight = 600; return d; }));
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(0, Math.min(W - w, r.px - w / 2)) + 'px';
+    tip.style.top = (r.py - h - 12 < 0 ? r.py + 12 : r.py - h - 12) + 'px';
+  }).on('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+  el.replaceChildren(svg.node(), tip);
+});
+
 const redraw = () => ['bars', 'scatter', 'rows'].forEach((n) => dash.draw(n));
 document.querySelectorAll('[data-sl-c]').forEach((s) => { s.style.background = color(s.dataset.slC); });
 const btns = document.querySelectorAll('[data-sl-type]');
