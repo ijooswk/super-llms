@@ -88,3 +88,12 @@ th[aria-sort="ascending"] .sl-sort,th[aria-sort="descending"] .sl-sort{color:var
 .sl-kpis .sl-big{grid-area:1/2/3/3;align-self:center;font-size:24px}
 .sl-scores td:first-child,.sl-scores th:first-child{min-width:128px;max-width:140px}
 }
+.sl-setups .sl-sub{margin:0 0 8px}
+.sl-place{border-top:1px solid var(--color-border-line)}
+.sl-place summary{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:2px 14px;align-items:center;min-height:40px;cursor:pointer;list-style:none}
+.sl-place summary::-webkit-details-marker{display:none}
+.sl-place summary::after{content:"+";color:var(--color-fg-muted);font-size:var(--cds-font-size-body)}
+.sl-place[open] summary::after{content:"−"}
+.sl-place summary:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.sl-place b{font-weight:var(--cds-font-weight-medium)}
+.sl-place .sl-dl{margin:2px 0 14px;max-width:820px}

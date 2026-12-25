@@ -11,6 +11,8 @@
 | `index.html`, `assets/` | 정적 페이지. 빌드 과정 없음 |
 | `data/models.csv` | 모델별 ECI 점수와 90% 신용구간, 토큰 가격, 라이선스, 지역별 상태 |
 | `data/hardware.csv` | 오픈 웨이트 모델의 최소 메모리와 구성, 출처 |
+| `data/infra.csv` | 오픈 웨이트 모델의 지역별 권장 최소 구성, 제공 클라우드, 출처. 직접 갱신 |
+| `data/infra_regions.csv` | 지역별 수출 규제 요약과 출처. 직접 갱신 |
 | `data/benchmarks.csv` | ECI에 포함된 벤치마크, 실행 주체, 추정 난이도 |
 | `data/tasks.csv` | 작업별 점수에 쓰는 벤치마크와 설명, 출처 |
 | `data/task_scores.csv` | 작업별 모델 점수(%)와 표준오차. `scripts/update_task_scores.py`가 생성 |
@@ -40,6 +42,8 @@ http://localhost:8000 에서 확인합니다.
 - Vals Index: ECI와 별도 지표. 한 버전의 점수만 사용하고 버전을 섞지 않음. vals.ai 모델 페이지의 값을 사용하며, 같은 모델 버전의 결과가 없으면 행을 넣지 않음
 - 동급 모델: ECI 차이 3점 이내
 - `min_memory_gb`: 공개된 가장 작은 빌드의 실행 하한. 속도와 품질을 보장하지 않음
+- 지역별 권장 구성: 해당 지역 리전에 제공된다고 클라우드 사업자가 밝힌 구성만 사용. 확인하지 못하면 `None confirmed`로 표시. 재고와 할당량, 실제 성능은 확인하지 않음
+- `Compressed build`의 구성은 메모리 용량으로 추정한 값이며 시험하지 않음
 
 ## 출처
 
@@ -58,4 +62,5 @@ http://localhost:8000 에서 확인합니다.
 - 가중치 공개 여부: 각 공급사의 Hugging Face 저장소
 - Amazon Ergo 가격: https://huggingface.co/Amazon-FMR/Ergo
 - 하드웨어: `data/hardware.csv`의 `source_url`
+- 지역별 권장 구성과 수출 규제: `data/infra.csv`의 `source_url`과 `cloud_url`, `data/infra_regions.csv`의 `rules_url`
 - 지역 정책: `data/regions.csv`의 `source_url`
