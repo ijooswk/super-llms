@@ -9,8 +9,9 @@
 | 경로 | 내용 |
 | --- | --- |
 | `index.html`, `assets/` | 정적 페이지. 빌드 과정 없음 |
-| `data/models.csv` | 모델별 ECI 점수와 90% 구간, 토큰 가격, 라이선스, 지역별 상태 |
+| `data/models.csv` | 모델별 ECI 점수와 90% 신용구간, 토큰 가격, 라이선스, 지역별 상태 |
 | `data/hardware.csv` | 오픈 웨이트 모델의 최소 메모리와 구성, 출처 |
+| `data/benchmarks.csv` | ECI에 포함된 벤치마크, 실행 주체, 추정 난이도 |
 | `data/regions.csv` | 공급사 API의 홍콩·중국·한국·일본 지원 여부와 출처 |
 | `scripts/validate.py` | 데이터 검증. 갱신 후 커밋 전에 실행 |
 
@@ -24,7 +25,8 @@ http://localhost:8000 에서 확인합니다.
 
 ## 데이터 기준
 
-- `index`, `low`, `high`: Epoch Capabilities Index 점수와 90% 신뢰구간
+- `index`, `low`, `high`: Epoch Capabilities Index 점수와 90% 신용구간(credible interval)
+- `difficulty`: Epoch AI가 추정한 벤치마크 난이도. ECI와 같은 척도. 빈 값은 Epoch AI 데이터에 난이도가 없는 항목
 - `input_price`, `output_price`: 100만 토큰당 달러
 - 페이지와 CSV의 텍스트는 영어로 작성. `type`과 지역 상태의 허용 값은 `scripts/validate.py`에 정의
 - 빈 값: 확인하지 못한 항목. 추정값을 넣지 않음
@@ -36,6 +38,9 @@ http://localhost:8000 에서 확인합니다.
 ## 출처
 
 - 성능 지수: Epoch AI, Epoch Capabilities Index, https://epoch.ai/eci (CC BY 4.0). 표시할 때 소수점 첫째 자리로 반올림
+- 산출 방법론: https://epoch.ai/data/eci-documentation/methodology
+- 벤치마크 목록과 실행 주체: https://epoch.ai/data/eci-documentation/data
+- 벤치마크 난이도: https://epoch.ai/data/edi_scores.csv
 - Gemini 가격: https://aistudio.google.com/docs/pricing
 - Claude 가격: https://bearly.ai/guides/claude-api-pricing (2차 출처)
 - OpenAI 가격: https://bearly.ai/guides/openai-api-pricing, https://justpricing.com/openai-api-pricing (2차 출처)

@@ -13,7 +13,7 @@
   <header id="top">
     <h1 class="sl-h1">Super LLMs</h1>
     <p class="sl-p">The top overall score belongs to <b data-draw="lead" data-source="leaders" data-field="top_model" data-row="0">—</b>. The leading open-weight model is <b data-draw="lead" data-source="leaders" data-field="open_model" data-row="0">—</b>, <b data-draw="lead" data-source="leaders" data-field="gap" data-row="0">—</b> points behind.</p>
-    <p class="sl-sub">Based on the Epoch Capabilities Index (ECI). Models with close scores have overlapping confidence intervals, so their order is not conclusive. Data collected <span data-draw="asof" data-source="models" data-field="checked">—</span></p>
+    <p class="sl-sub">Based on the Epoch Capabilities Index (ECI). Models with close scores have overlapping credible intervals, so their order is not conclusive. Data collected <span data-draw="asof" data-source="models" data-field="checked">—</span></p>
   </header>
 
   <section class="sl-kpis" id="kpis">
@@ -49,7 +49,7 @@
 
   <section class="sl-card" id="chart-index" data-embeddable>
     <h2 class="sl-h2">Capability index</h2>
-    <p class="sl-sub">Dots show ECI scores and bars show 90% confidence intervals. Select a model to see comparable models and minimum hardware.</p>
+    <p class="sl-sub">Dots show ECI scores and bars show 90% credible intervals. Select a model to see comparable models and minimum hardware. <a class="sl-link" href="#index-method">How the index is calculated</a></p>
     <div class="sl-legend">
       <span class="sl-key"><i class="sl-sw" data-sl-c="Proprietary"></i>Proprietary</span>
       <span class="sl-key"><i class="sl-sw" data-sl-c="Open-weight"></i>Open-weight</span>
@@ -113,6 +113,69 @@
         <tbody data-draw="region-rows"></tbody>
       </table>
     </div>
+  </section>
+
+  <section class="sl-card" id="index-method" data-embeddable>
+    <h2 class="sl-h2">How the capability index is calculated</h2>
+    <p class="sl-p">The index is the Epoch Capabilities Index (ECI), calculated by Epoch AI. This page displays the published scores and does not calculate its own. ECI combines results from many benchmarks into one score, using a statistical model rather than an average.</p>
+    <div class="sl-cols sl-method">
+      <section>
+        <h3 class="sl-h3">Calculation</h3>
+        <ol class="sl-list">
+          <li><b>Collect.</b> For each benchmark, take the model’s best result across settings such as thinking effort. Models released before 2023 are excluded.</li>
+          <li><b>Normalize.</b> Put every result on a 0 to 1 scale, where 0 is random guessing and 1 is the highest achievable score.</li>
+          <li><b>Filter.</b> Keep models with at least four results between 0.05 and 0.95. A model that qualifies keeps all its results.</li>
+          <li><b>Fit.</b> Estimate every model’s capability and every benchmark’s difficulty and slope together, using item response theory and Bayesian inference.</li>
+          <li><b>Scale.</b> Convert to ECI points by fixing Claude 3.5 Sonnet at 130 and GPT-5 at 150.</li>
+        </ol>
+      </section>
+      <section>
+        <h3 class="sl-h3">Formula</h3>
+        <p class="sl-formula">expected result = S(slope × (capability − difficulty))<br><span class="sl-sub">where S(x) = 1 ÷ (1 + e<sup>−x</sup>), an S-shaped curve from 0 to 1</span></p>
+        <ul class="sl-list">
+          <li>Capability is the model’s ECI score. Difficulty is on the same scale: a model whose ECI equals a benchmark’s difficulty is expected to score 50% on it, after normalization.</li>
+          <li>Slope is how sharply a benchmark separates models near its difficulty. Going from 20% to 80% takes about 35 points on WeirdML and about 13 on ARC-AGI-1.</li>
+          <li>Results below 0.05 or above 0.95 count only as “below” or “above” that limit, because they say little about how far beyond it a model is.</li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="sl-h3">Reading the score</h3>
+        <ul class="sl-list">
+          <li>ECI is not a percentage and has no maximum. Only differences between models are meaningful.</li>
+          <li>The score is the average of the estimated range, and the bar is the 90% credible interval: given the model and data, there is a 90% probability that the value lies inside it.</li>
+          <li>All models are fitted together, so a score can move when other models or benchmarks are added.</li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="sl-h3">Limitations</h3>
+        <ul class="sl-list">
+          <li>One number cannot show strengths in individual areas such as coding or math. A specialized model can score low overall.</li>
+          <li>Some results are reported by model developers, who may publish only favorable ones.</li>
+          <li>Developers can optimize for well-known benchmarks, which can overstate a model’s ability.</li>
+        </ul>
+      </section>
+    </div>
+    <p class="sl-sub">Sources: Epoch AI <a class="sl-link" href="https://epoch.ai/data/eci-documentation/methodology">methodology</a>, <a class="sl-link" href="https://epoch.ai/data/eci-documentation/data">included benchmarks</a>, <a class="sl-link" href="https://epoch.ai/data/eci-documentation/faq">FAQ</a> and <a class="sl-link" href="https://github.com/epoch-research/eci-public">code</a>.</p>
+  </section>
+
+  <section class="sl-card" id="chart-benchmarks" data-embeddable>
+    <h2 class="sl-h2">Benchmarks behind the index</h2>
+    <p class="sl-sub">Epoch AI includes <span data-draw="bench-count" data-source="benchmarks">—</span> benchmarks. Each dot is one benchmark, placed by estimated difficulty and grouped by who ran it. The shaded band spans the ECI scores of the models on this page. Benchmarks inside or near it do most to separate these models.</p>
+    <div class="sl-strip" data-draw="strip" data-source="benchmarks models"></div>
+    <details class="sl-more">
+      <summary>Show all benchmarks</summary>
+      <div class="sl-wrap">
+        <table class="sl-table" data-source="benchmarks" data-row-key="benchmark">
+          <thead><tr>
+            <th data-field="benchmark">Benchmark</th>
+            <th data-field="run_by">Run by</th>
+            <th class="sl-num" data-field="difficulty">Difficulty (ECI points)</th>
+          </tr></thead>
+          <tbody data-draw="bench-rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <p class="sl-sub">Difficulty values from Epoch AI, <span data-draw="bench-asof" data-source="benchmarks" data-field="checked">—</span>. Benchmarks marked Not published have no difficulty value in Epoch AI’s data and are not plotted. Where a model has results on both FrontierMath versions, only v2 is used.</p>
   </section>
 
   <details class="sl-card" id="method">

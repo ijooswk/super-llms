@@ -50,8 +50,9 @@ body{margin:0;background:var(--color-bg)}
 .sl-dot{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
 .sl-val{text-align:right;font-variant-numeric:tabular-nums}
 .sl-scatter{position:relative;min-height:360px}
-.sl-scatter svg{display:block;width:100%}
-.sl-scatter text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+.sl-strip{position:relative;min-height:240px;margin:12px 0}
+.sl-scatter svg,.sl-strip svg{display:block;width:100%}
+.sl-scatter text,.sl-strip text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
 .sl-tip{position:absolute;pointer-events:none;max-width:210px;padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius)}
 .sl-wrap{overflow-x:auto;margin-top:12px}
 .sl-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
@@ -65,3 +66,9 @@ th[aria-sort="ascending"] .sl-sort,th[aria-sort="descending"] .sl-sort{color:var
 .sl-yes{color:var(--color-ok)}.sl-no{color:var(--color-bad)}.sl-unk{color:var(--color-fg-muted)}
 .sl-link{color:inherit}
 .sl-list{margin:10px 0 0;padding-left:18px;font-size:var(--cds-font-size-caption);line-height:1.65;color:var(--color-fg-muted)}
+.sl-method{margin:16px 0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.sl-method .sl-list{margin-top:0}
+.sl-method b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.sl-formula{margin:0 0 10px;padding:10px 12px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);font-size:var(--cds-font-size-body);line-height:1.6}
+.sl-more{margin:0 0 12px;font-size:var(--cds-font-size-caption)}
+.sl-more summary{cursor:pointer;min-height:24px}
