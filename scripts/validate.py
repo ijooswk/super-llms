@@ -7,6 +7,7 @@ COLS = {
     'benchmarks': 'benchmark,run_by,difficulty,checked',
     'tasks': 'task,benchmark,source_file,measures,source_url',
     'task_scores': 'task,model,score,stderr,checked',
+    'vals_index': 'model,score,stderr,version,source_url,checked',
     'regions': 'provider,hk,cn,kr,jp,basis,source_url',
 }
 def fail(m): sys.exit('FAIL: ' + m)
@@ -48,6 +49,15 @@ for s in T['task_scores']:
     if s['stderr'] and float(s['stderr']) < 0: fail(f'{at}: stderr')
 for t in tasks:
     if sum(p[0] == t for p in pairs) < 5: fail(f'{t}: too few scores to rank')
+vals = [v['model'] for v in T['vals_index']]
+if len(vals) != len(set(vals)): fail('duplicate Vals Index model')
+if len(vals) < 5: fail('too few Vals Index scores')
+if len({v['version'] for v in T['vals_index']}) != 1: fail('Vals Index versions must not be mixed')
+for v in T['vals_index']:
+    n = v['model']
+    if n not in seen: fail(f'Vals Index, {n}: model is not in models.csv')
+    if not 0 <= float(v['score']) <= 100: fail(f'Vals Index, {n}: score')
+    if v['stderr'] and float(v['stderr']) < 0: fail(f'Vals Index, {n}: stderr')
 for name, rows in T.items():
     for x in rows:
         if any('가' <= c <= '힣' for v in x.values() for c in v): fail(f'{name}: text must be in English: {x}')
@@ -56,4 +66,4 @@ op = {m['model'] for m in T['models'] if m['type'] == 'Open-weight'}
 hw = {h['model'] for h in T['hardware']}
 if hw - op: fail(f'hardware rows without an open-weight model: {hw - op}')
 for h in T['hardware']: float(h['min_memory_gb'])
-print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores; open-weight without hardware: {sorted(op - hw) or 'none'}")
+print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores, {len(vals)} Vals Index scores; open-weight without hardware: {sorted(op - hw) or 'none'}")

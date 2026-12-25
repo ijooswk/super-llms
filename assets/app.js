@@ -60,7 +60,7 @@ const jumpTo = (name) => {
     S.type = ''; S.region = '';
     document.querySelectorAll('[data-sl-type]').forEach((b) => b.setAttribute('aria-pressed', String(!b.dataset.slType)));
     document.querySelectorAll('.sl-region').forEach((s) => { s.value = ''; });
-    dash.draw('scatter'); dash.draw('task-ranks'); dash.draw('rows');
+    dash.draw('scatter'); dash.draw('task-ranks'); dash.draw('vals-ranks'); dash.draw('rows');
   }
   openModel(name, true);
 };
@@ -170,19 +170,11 @@ dash.draw('task-asof', (el) => {
   const g = dash.data('task_scores');
   el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r.checked) : '—';
 });
-dash.draw('task-ranks', (el) => {
-  const sets = ['tasks', 'task_scores', 'models'].map(dash.data);
-  const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
-  if (bad) return waiting(el, bad);
-  const [tasks, scores, models] = sets.map((g) => g.data);
-  const t = taskNow(tasks);
-  const all = scores.filter((s) => s.task === t.task).map((s) => ({model: s.model, score: +s.score, err: num(s.stderr)}));
+// Ranked score list for the models that match the filters, then the models without a result.
+const ranking = (all, models, noneLabel, tag) => {
   const shown = picked(models);
   const type = new Map(shown.map((m) => [m.model, m.type]));
   const rows = all.filter((s) => type.has(s.model)).sort((a, b) => b.score - a.score);
-  const about = node('p', 'sl-sub');
-  const a = node('a', 'sl-link', t.benchmark); a.href = t.source_url; a.target = '_blank'; a.rel = 'noopener';
-  about.append(a, ': ' + t.measures);
   const list = node('ol', 'sl-ranks');
   list.append(...rows.map((r) => {
     const li = node('li', 'sl-rank');
@@ -197,12 +189,37 @@ dash.draw('task-ranks', (el) => {
     dot.style.left = r.score + '%'; dot.style.background = c;
     track.append(dot);
     li.append(node('span', 'sl-val', String(1 + all.filter((o) => o.score > r.score).length)), b, track,
-      mark(node('span', 'sl-val', r.score.toFixed(1) + '%'), 'task_scores', 'score', 'task=' + t.task + '&model=' + r.model));
+      tag(r, node('span', 'sl-val', (Math.round(r.score * 10) / 10).toFixed(1) + '%')));
     return li;
   }));
   const none = shown.filter((m) => !all.some((s) => s.model === m.model)).map((m) => m.model);
-  el.replaceChildren(about, rows.length ? list : node('p', 'sl-sub', 'No scored models match the filters.'));
-  if (none.length) { const p = node('p', 'sl-sub', 'No published result: ' + none.join(', ')); p.style.marginBottom = '12px'; el.append(p); }
+  const out = [rows.length ? list : node('p', 'sl-sub', 'No scored models match the filters.')];
+  if (none.length) { const p = node('p', 'sl-sub', noneLabel + ': ' + none.join(', ')); p.style.marginBottom = '12px'; out.push(p); }
+  return out;
+};
+dash.draw('task-ranks', (el) => {
+  const sets = ['tasks', 'task_scores', 'models'].map(dash.data);
+  const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
+  if (bad) return waiting(el, bad);
+  const [tasks, scores, models] = sets.map((g) => g.data);
+  const t = taskNow(tasks);
+  const all = scores.filter((s) => s.task === t.task).map((s) => ({model: s.model, score: +s.score, err: num(s.stderr)}));
+  const about = node('p', 'sl-sub');
+  const a = node('a', 'sl-link', t.benchmark); a.href = t.source_url; a.target = '_blank'; a.rel = 'noopener';
+  about.append(a, ': ' + t.measures);
+  el.replaceChildren(about, ...ranking(all, models, 'No published result', (r, e) => mark(e, 'task_scores', 'score', 'task=' + t.task + '&model=' + r.model)));
+});
+dash.draw('vals-meta', (el) => {
+  const g = dash.data('vals_index');
+  el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r[el.dataset.field]) : '—';
+});
+dash.draw('vals-ranks', (el) => {
+  const sets = ['vals_index', 'models'].map(dash.data);
+  const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
+  if (bad) return waiting(el, bad);
+  const [scores, models] = sets.map((g) => g.data);
+  const all = scores.map((s) => ({model: s.model, score: +s.score, err: num(s.stderr)}));
+  el.replaceChildren(...ranking(all, models, 'No ' + scores[0].version + ' result for this model version', (r, e) => mark(e, 'vals_index', 'score', 'model=' + r.model)));
 });
 
 dash.draw('scatter', (el) => {
@@ -371,7 +388,7 @@ dash.draw('strip', (el) => {
   el.replaceChildren(svg.node(), tip);
 });
 
-const redraw = () => ['bars', 'task-ranks', 'scatter', 'rows'].forEach((n) => dash.draw(n));
+const redraw = () => ['bars', 'task-ranks', 'vals-ranks', 'scatter', 'rows'].forEach((n) => dash.draw(n));
 document.querySelectorAll('[data-sl-c]').forEach((s) => { s.style.background = color(s.dataset.slC); });
 const btns = document.querySelectorAll('[data-sl-type]');
 btns.forEach((b) => b.addEventListener('click', () => {
