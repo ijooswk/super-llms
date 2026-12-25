@@ -56,15 +56,16 @@
       <span class="sl-key"><i class="sl-sw" data-sl-c="Open-weight"></i>Open-weight</span>
       <span class="sl-key"><i class="sl-sw" data-sl-c="Weights unverified"></i>Weights unverified</span>
     </div>
+    <p class="sl-sub sl-swipe">Swipe the table sideways for task scores, price and memory.</p>
     <div data-draw="scores" data-source="models tasks task_scores vals_index hardware infra infra_regions"></div>
     <details class="sl-more" id="score-notes">
       <summary>What each score measures</summary>
       <ul class="sl-list">
         <li><b>Capability (ECI).</b> The Epoch Capabilities Index, which combines results from many benchmarks. It is not a percentage. Error ranges are 90% credible intervals.</li>
+        <li><b>Vals Index.</b> A separate index by Vals AI that tests models on finance, coding, legal and tax tasks. It is not part of ECI, and the two scales are not comparable. Scores are average accuracy, weighted by each sector’s share of US GDP: finance 52%, coding 37%, legal 8% and tax 3%. Most of the benchmarks are private, so outsiders cannot fully reproduce the results. Source: Vals AI, <a class="sl-link" href="https://www.vals.ai/benchmarks/vals_index">Vals Index</a> <span data-draw="vals-meta" data-source="vals_index" data-field="version">—</span>, collected <span data-draw="vals-meta" data-source="vals_index" data-field="checked">—</span>.</li>
       </ul>
       <ul class="sl-list" data-draw="task-notes" data-source="tasks"></ul>
       <ul class="sl-list">
-        <li><b>Vals Index.</b> A separate index by Vals AI that tests models on finance, coding, legal and tax tasks. It is not part of ECI, and the two scales are not comparable. Scores are average accuracy, weighted by each sector’s share of US GDP: finance 52%, coding 37%, legal 8% and tax 3%. Most of the benchmarks are private, so outsiders cannot fully reproduce the results. Source: Vals AI, <a class="sl-link" href="https://www.vals.ai/benchmarks/vals_index">Vals Index</a> <span data-draw="vals-meta" data-source="vals_index" data-field="version">—</span>, collected <span data-draw="vals-meta" data-source="vals_index" data-field="checked">—</span>.</li>
         <li>Coding, math, factual accuracy and visual reasoning each use one benchmark run by Epoch AI, and show the percentage from each model’s best published run, collected <span data-draw="task-asof" data-source="task_scores" data-field="checked">—</span>. Scores from different columns are not comparable.</li>
         <li>Error ranges for task scores and the Vals Index are ±1 standard error. A dash means no published result for that model version.</li>
       </ul>

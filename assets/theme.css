@@ -81,11 +81,14 @@ th[aria-sort="ascending"] .sl-sort,th[aria-sort="descending"] .sl-sort{color:var
 .sl-fold > summary:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
 .sl-stack{display:grid;gap:var(--cds-gap-xl);margin-top:var(--cds-gap-xl)}
 .sl-stack > *{min-width:0}
+.sl-swipe{display:none}
 @media (max-width:600px){
+.sl-swipe{display:block}
 .sl-kpis{gap:0;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel)}
 .sl-kpis .sl-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;border:0;padding:10px 14px}
 .sl-kpis .sl-card + .sl-card{border-top:1px solid var(--color-border-line);border-radius:0}
 .sl-kpis .sl-big{grid-area:1/2/3/3;align-self:center;font-size:24px}
+.sl-scores td,.sl-scores th{padding:6px}
 .sl-scores td:first-child,.sl-scores th:first-child{min-width:128px;max-width:140px}
 }
 .sl-setups .sl-sub{margin:0 0 8px}

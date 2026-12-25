@@ -178,9 +178,9 @@ dash.draw('scores', (el) => {
   const cols = [
     column('eci', 'Capability (ECI)', models, (r) => num(r.index), score, {source: 'models', field: 'index',
       range: (r) => num(r.low) === null || num(r.high) === null ? '' : score(r.low) + '–' + score(r.high)}),
+    column('vals', 'Vals Index', vals, (r) => num(r.score), percent, {source: 'vals_index', field: 'score', range: spread}),
     ...tasks.map((t) => column('task:' + t.task, t.task, taskScores.filter((s) => s.task === t.task), (r) => num(r.score), percent,
       {source: 'task_scores', field: 'score', where: 'task=' + t.task + '&', range: spread, from: 0})),
-    column('vals', 'Vals Index', vals, (r) => num(r.score), percent, {source: 'vals_index', field: 'score', range: spread}),
     column('mix', 'Blended price', models, mix, usd, {source: 'models', field: 'mix'}),
     column('mem', 'Min. memory', hw, (r) => num(r.min_memory_gb), gb, {source: 'hardware', field: 'min_memory_gb'})];
   const by = cols.find((c) => c.key === S.col) || cols[0];
