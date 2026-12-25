@@ -8,6 +8,8 @@ COLS = {
     'tasks': 'task,benchmark,source_file,measures,source_url',
     'task_scores': 'task,model,score,stderr,checked',
     'vals_index': 'model,score,stderr,version,source_url,checked',
+    'infra': 'model,region,status,setup,where,note,source_url,cloud_url,checked',
+    'infra_regions': 'region,name,rules,rules_url,checked',
     'regions': 'provider,hk,cn,kr,jp,basis,source_url',
 }
 def fail(m): sys.exit('FAIL: ' + m)
@@ -66,4 +68,18 @@ op = {m['model'] for m in T['models'] if m['type'] == 'Open-weight'}
 hw = {h['model'] for h in T['hardware']}
 if hw - op: fail(f'hardware rows without an open-weight model: {hw - op}')
 for h in T['hardware']: float(h['min_memory_gb'])
-print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores, {len(vals)} Vals Index scores; open-weight without hardware: {sorted(op - hw) or 'none'}")
+areas = [a['region'] for a in T['infra_regions']]
+if sorted(areas) != ['cn', 'hk', 'jp', 'kr']: fail('infra_regions: expected hk, cn, kr and jp once each')
+for a in T['infra_regions']:
+    if not a['rules'] or not a['rules_url'].startswith('https://'): fail(f"infra_regions, {a['region']}: rules or link missing")
+plans = {(p['model'], p['region']) for p in T['infra']}
+if len(plans) != len(T['infra']): fail('duplicate infra row')
+for p in T['infra']:
+    at = f"infra, {p['model']}, {p['region']}"
+    if p['model'] not in op: fail(f'{at}: not an open-weight model in models.csv')
+    if not p['cloud_url'].startswith('https://'): fail(f'{at}: cloud_url missing')
+    if p['region'] not in areas: fail(f'{at}: unknown region')
+    if p['status'] not in {'Official weights', 'Compressed build', 'None confirmed'}: fail(f'{at}: status')
+    if not p['setup'] or (p['status'] == 'None confirmed') == bool(p['where']): fail(f'{at}: setup or where')
+no_plan = sorted(m for m in op if any((m, a) not in plans for a in areas))
+print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores, {len(vals)} Vals Index scores; open-weight without hardware: {sorted(op - hw) or 'none'}; without a setup for every region: {no_plan or 'none'}")

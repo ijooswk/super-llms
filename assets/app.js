@@ -1,5 +1,5 @@
 (() => {
-const S = {type: '', region: '', sort: 'index', dir: -1, open: '', col: 'eci', colDir: -1, all: false};
+const S = {type: '', region: '', sort: 'index', dir: -1, open: '', infra: '', col: 'eci', colDir: -1, all: false};
 const BAND = 3;
 const TOP = 10;
 const mix = (r) => r.input_price === null || r.output_price === null ? null : (3 * r.input_price + +r.output_price) / 4;
@@ -118,8 +118,34 @@ const detail = (r, cols) => {
     hard.append(m, dl);
   } else if (hw.status === 'error') hard.append(node('p', 'sl-sub', 'Could not load the data.'));
   else hard.append(node('p', 'sl-sub', r.type === 'Proprietary' ? 'Available only through an API, so it cannot be self-hosted. If you need to self-host, see the minimum memory of the closest open-weight models.' : 'Weight availability is unverified, so hardware requirements cannot be shown.'));
+
+  const infra = dash.data('infra'), places = dash.data('infra_regions');
+  const plans = infra.status === 'ok' && places.status === 'ok' ? infra.data.filter((p) => p.model === r.model) : [];
+  const setups = node('section', 'sl-setups');
+  setups.append(node('h3', 'sl-h3', 'Recommended minimum setup by region'));
+  if (plans.length) setups.append(node('p', 'sl-sub', 'Select a region for details. A starting point for business use, not sized for a number of users.'));
+  else if (infra.status === 'error' || places.status === 'error') setups.append(node('p', 'sl-sub', 'Could not load the data.'));
+  else setups.append(node('p', 'sl-sub', 'No recommendation yet.'));
+  const link = (url) => { const a = node('a', 'sl-link', new URL(url).hostname); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const areas = node('div', 'sl-places');
+  places.data.forEach((g) => {
+    const p = plans.find((x) => x.region === g.region);
+    if (!p) return;
+    const d = node('details', 'sl-place'), s = node('summary');
+    s.append(node('b', '', g.name), mark(node('span', p.status === 'None confirmed' ? 'sl-unk' : '', p.setup), 'infra', 'setup', 'model=' + r.model + '&region=' + g.region));
+    const dl = node('dl', 'sl-dl');
+    [['Build', p.status], ['Where', p.where], ['Notes', p.note], ['Export rules', g.rules]].filter(([, v]) => v)
+      .forEach(([k, v]) => dl.append(node('dt', '', k), node('dd', '', v)));
+    const src = node('dd');
+    [['setup', p.source_url], ['cloud regions', p.cloud_url], ['export rules', g.rules_url]].forEach(([k, u], i) => src.append(i ? ', ' : '', link(u), ` (${k})`));
+    dl.append(node('dt', '', 'Sources'), src, node('dt', '', 'Checked'), node('dd', '', p.checked));
+    d.open = (S.infra || S.region) === g.region;
+    s.onclick = () => { S.infra = d.open ? '' : g.region; areas.querySelectorAll('details').forEach((o) => { if (o !== d) o.open = false; }); };
+    d.append(s, dl); areas.append(d);
+  });
+  setups.append(areas);
   grid.append(marks, ...(h ? [hard, same, open] : [same, open, hard]));
-  box.append(grid);
+  box.append(...(r.type === 'Open-weight' ? [setups, grid] : [grid]));
   return box;
 };
 
@@ -410,7 +436,7 @@ btns.forEach((b) => b.addEventListener('click', () => {
   btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
   redraw();
 }));
-document.querySelectorAll('.sl-region').forEach((s) => s.addEventListener('change', () => { S.region = s.value; redraw(); }));
+document.querySelectorAll('.sl-region').forEach((s) => s.addEventListener('change', () => { S.region = s.value; S.infra = ''; redraw(); }));
 const heads = document.querySelectorAll('[data-sl-sort]');
 heads.forEach((h) => h.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
   const k = h.dataset.slSort;
@@ -430,7 +456,7 @@ const reveal = () => {
 };
 addEventListener('hashchange', reveal);
 // The first jump waits for the data, because rows that load later would push the target down.
-const settled = () => ['models', 'hardware', 'tasks', 'task_scores', 'vals_index', 'regions', 'benchmarks'].every((id) => dash.data(id).status !== 'loading');
+const settled = () => ['models', 'hardware', 'tasks', 'task_scores', 'vals_index', 'regions', 'benchmarks', 'infra', 'infra_regions'].every((id) => dash.data(id).status !== 'loading');
 const first = () => settled() ? reveal() : setTimeout(first, 50);
 if (location.hash) first();
 })();
