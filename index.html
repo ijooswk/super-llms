@@ -28,9 +28,9 @@
       <div class="sl-name" data-draw="lead" data-source="leaders" data-field="open_model" data-row="0">—</div>
     </div>
     <div class="sl-card" id="kpi-value" data-embeddable>
-      <p class="sl-sub">Top under $5 per 1M tokens</p>
+      <p class="sl-sub">Top under $5 per 1M tokens (3:1 blend)</p>
       <div class="sl-big" data-draw="lead" data-source="leaders" data-field="value_index" data-row="0">—</div>
-      <div class="sl-name"><span data-draw="lead" data-source="leaders" data-field="value_model" data-row="0">—</span> · blended price <span data-draw="lead" data-source="leaders" data-field="value_cost" data-row="0">—</span></div>
+      <div class="sl-name"><span data-draw="lead" data-source="leaders" data-field="value_model" data-row="0">—</span> · <span data-draw="lead" data-source="leaders" data-field="value_cost" data-row="0">—</span></div>
     </div>
   </section>
 
@@ -50,14 +50,15 @@
   <section class="sl-card" id="score-table" data-embeddable>
     <span id="chart-index"></span><span id="task-rankings"></span><span id="vals-index"></span>
     <h2 class="sl-h2">Scores by model</h2>
-    <p class="sl-sub">Select a column heading to sort, or a model for its error ranges, comparable models, minimum hardware and recommended setup by region. The date under each model is its release date. Bars compare models within one column only. Models with close scores may not differ. <a class="sl-link" href="#index-method">How the capability index is calculated</a></p>
+    <p class="sl-sub">Select a column heading to sort, or a model for its details. Tick the boxes to compare up to 5 models side by side. Prices are in US dollars per 1M tokens. The date under each model is its release date. Bars compare models within one column only. Models with close scores may not differ. <a class="sl-link" href="#index-method">How the capability index is calculated</a></p>
     <div class="sl-legend">
       <span class="sl-key"><i class="sl-sw" data-sl-c="Proprietary"></i>Proprietary</span>
       <span class="sl-key"><i class="sl-sw" data-sl-c="Open-weight"></i>Open-weight</span>
       <span class="sl-key"><i class="sl-sw" data-sl-c="Weights unverified"></i>Weights unverified</span>
     </div>
-    <p class="sl-sub sl-swipe">Swipe the table sideways for task scores, price and memory.</p>
+    <p class="sl-sub sl-swipe">Swipe the table sideways for task scores, input and output prices, and memory.</p>
     <div data-draw="scores" data-source="models tasks task_scores vals_index hardware infra infra_regions"></div>
+    <div class="sl-tray" data-draw="compare-bar" role="group" aria-label="Models to compare" hidden></div>
     <details class="sl-more" id="score-notes">
       <summary>What each score measures</summary>
       <ul class="sl-list">
@@ -223,6 +224,16 @@
     </div>
   </details>
 </div>
+<dialog class="sl-dialog" id="compare" aria-labelledby="compare-title">
+  <div class="sl-dialog-head">
+    <div>
+      <h2 class="sl-h2" id="compare-title">Model comparison</h2>
+      <p class="sl-sub">Bold marks the highest score or lowest price in a row. Small text under a score is its error range. Where ranges overlap, the models may not differ.</p>
+    </div>
+    <button type="button" class="sl-btn sl-close">Close</button>
+  </div>
+  <div class="sl-wrap" data-draw="compare" data-source="models tasks task_scores vals_index hardware" tabindex="0" role="region" aria-labelledby="compare-title"></div>
+</dialog>
 <footer class="foot">Capability index: <a href="https://epoch.ai/eci">Epoch AI, Epoch Capabilities Index</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Task scores: <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vals Index: <a href="https://www.vals.ai/benchmarks/vals_index">Vals AI</a> (© Vals AI, not covered by CC BY). All scores are rounded to one decimal place. This page was compiled from public sources with AI assistance and may contain errors. Check provider materials before making adoption decisions.</footer>
 </main>
 <script src="assets/d3.min.js"></script>
