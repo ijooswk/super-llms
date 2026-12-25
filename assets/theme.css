@@ -49,6 +49,11 @@ body{margin:0;background:var(--color-bg)}
 .sl-range{position:absolute;top:5px;height:4px;border-radius:2px;opacity:.4}
 .sl-dot{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
 .sl-val{text-align:right;font-variant-numeric:tabular-nums}
+.sl-tasks{margin:12px 0}
+.sl-ranks{list-style:none;margin:14px 0 12px;padding:0;display:grid;gap:1px}
+.sl-rank{display:grid;grid-template-columns:1.8em minmax(0,11.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;min-height:30px;padding:3px 4px;font-size:var(--cds-font-size-caption)}
+.sl-rank .sl-open{min-height:24px}
+@media (max-width:480px){.sl-rank{grid-template-columns:1.5em minmax(0,9em) minmax(0,1fr) 3.4em;gap:8px}}
 .sl-scatter{position:relative;min-height:360px}
 .sl-strip{position:relative;min-height:240px;margin:12px 0}
 .sl-scatter svg,.sl-strip svg{display:block;width:100%}

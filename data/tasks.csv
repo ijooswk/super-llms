@@ -1,0 +1,5 @@
+task,benchmark,source_file,measures,source_url
+Coding,MirrorCode,mirrorcode.csv,"Rebuilding whole programs without seeing the original source code. A task counts only if every test passes.",https://epoch.ai/benchmarks/mirrorcode
+Math,FrontierMath Tiers 1-3 (v2),frontiermath_tiers_1_3_v2.csv,"Expert-written problems from advanced undergraduate to early research level.",https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v2
+Factual accuracy,SimpleQA Verified,simpleqa_verified.csv,"1,000 short factual questions on politics, science, art, sports, geography and other topics.",https://epoch.ai/benchmarks/simple-qa-verified
+Visual reasoning,Furniture Assembly Benchmark,furniture_assembly.csv,"Checking photos of furniture builds against the manual and finding the step where a mistake was made.",https://epoch.ai/benchmarks/furniture-assembly

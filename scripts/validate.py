@@ -5,6 +5,8 @@ COLS = {
     'models': 'model,vendor,type,index,low,high,context,input_price,output_price,license,hk,cn,kr,jp,note,checked',
     'hardware': 'model,params,min_memory_gb,min_setup,min_build,full_setup,full_build,source_url',
     'benchmarks': 'benchmark,run_by,difficulty,checked',
+    'tasks': 'task,benchmark,source_file,measures,source_url',
+    'task_scores': 'task,model,score,stderr,checked',
     'regions': 'provider,hk,cn,kr,jp,basis,source_url',
 }
 def fail(m): sys.exit('FAIL: ' + m)
@@ -34,6 +36,18 @@ if len(names) < 40: fail('too few benchmarks')
 for b in T['benchmarks']:
     if b['run_by'] not in {'Epoch AI', 'Benchmark creator', 'Model developer'}: fail(f"{b['benchmark']}: run_by")
     if b['difficulty']: float(b['difficulty'])
+tasks = [t['task'] for t in T['tasks']]
+if len(tasks) != len(set(tasks)): fail('duplicate task')
+pairs = [(s['task'], s['model']) for s in T['task_scores']]
+if len(pairs) != len(set(pairs)): fail('duplicate task score')
+for s in T['task_scores']:
+    at = f"{s['task']}, {s['model']}"
+    if s['task'] not in tasks: fail(f'{at}: unknown task')
+    if s['model'] not in seen: fail(f'{at}: model is not in models.csv')
+    if not 0 <= float(s['score']) <= 100: fail(f'{at}: score')
+    if s['stderr'] and float(s['stderr']) < 0: fail(f'{at}: stderr')
+for t in tasks:
+    if sum(p[0] == t for p in pairs) < 5: fail(f'{t}: too few scores to rank')
 for name, rows in T.items():
     for x in rows:
         if any('가' <= c <= '힣' for v in x.values() for c in v): fail(f'{name}: text must be in English: {x}')
@@ -42,4 +56,4 @@ op = {m['model'] for m in T['models'] if m['type'] == 'Open-weight'}
 hw = {h['model'] for h in T['hardware']}
 if hw - op: fail(f'hardware rows without an open-weight model: {hw - op}')
 for h in T['hardware']: float(h['min_memory_gb'])
-print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks; open-weight without hardware: {sorted(op - hw) or 'none'}")
+print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores; open-weight without hardware: {sorted(op - hw) or 'none'}")
