@@ -46,6 +46,11 @@ const node = (tag, cls, text) => { const e = document.createElement(tag); if (cl
 const signed = (d) => { const t = Math.abs(d).toFixed(1); return t === '0.0' ? t : (d > 0 ? '+' : '−') + t; };
 const gb = (v) => (+v).toLocaleString('en-US') + 'GB';
 const mark = (e, source, field, where) => { e.dataset.source = source; e.dataset.field = field; e.dataset.where = where; return e; };
+const released = (r) => {
+  const e = mark(node('span', 'sl-date', r.released ? d3.utcFormat('%b %-d, %Y')(new Date(r.released)) : 'Date unverified'), 'models', 'released', 'model=' + r.model);
+  e.title = 'Release date';
+  return e;
+};
 const openModel = (name, jump) => {
   S.open = S.open === name && !jump ? '' : name;
   if (jump) S.all = true;
@@ -213,7 +218,7 @@ dash.draw('scores', (el) => {
     sw.style.background = color(r.type); sw.title = r.type;
     b.type = 'button'; b.dataset.model = r.model; b.onclick = () => openModel(r.model);
     b.setAttribute('aria-expanded', String(isOpen)); if (isOpen) b.setAttribute('aria-controls', 'model-detail');
-    first.append(sw, b);
+    first.append(sw, b, released(r));
     tr.append(first, ...cols.map((c) => {
       const v = c.get(r.model);
       const none = c.key === 'eci' || c.key === 'mix' ? 'Unverified' : c.key === 'mem' ? (r.type === 'Proprietary' ? 'API only' : 'Unverified') : '—';
@@ -335,7 +340,7 @@ dash.draw('rows', (el) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.model;
     const price = (k) => cell(usd(num(r[k])), num(r[k]) === null ? 'sl-num sl-unk' : 'sl-num');
     const first = document.createElement('td');
-    const b = node('button', 'sl-open', r.model); b.type = 'button'; b.onclick = () => jumpTo(r.model); first.append(b);
+    const b = node('button', 'sl-open', r.model); b.type = 'button'; b.onclick = () => jumpTo(r.model); first.append(b, released(r));
     const need = num(r.min_memory_gb);
     tr.append(first, cell(r.vendor), cell(r.type), cell(score(r.index), num(r.index) === null ? 'sl-num sl-unk' : 'sl-num'), price('mix'), price('input_price'), price('output_price'),
       cell(r.context), cell(need !== null ? gb(need) : r.type === 'Proprietary' ? 'API only' : 'Unverified', need !== null ? 'sl-num' : 'sl-num sl-unk'), region(r.hk), region(r.cn), region(r.kr), region(r.jp), cell(r.license), cell(r.note || '', r.note ? 'sl-long' : ''));

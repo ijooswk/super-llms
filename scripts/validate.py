@@ -1,8 +1,8 @@
 """Checks data/*.csv before publishing. Exits 1 on the first problem."""
-import csv, pathlib, sys
+import csv, datetime, pathlib, sys
 D = pathlib.Path(__file__).resolve().parent.parent / 'data'
 COLS = {
-    'models': 'model,vendor,type,index,low,high,context,input_price,output_price,license,hk,cn,kr,jp,note,checked',
+    'models': 'model,vendor,type,index,low,high,context,input_price,output_price,license,hk,cn,kr,jp,note,checked,released,release_url',
     'hardware': 'model,params,min_memory_gb,min_setup,min_build,full_setup,full_build,source_url',
     'benchmarks': 'benchmark,run_by,difficulty,checked',
     'tasks': 'task,benchmark,source_file,measures,source_url',
@@ -32,6 +32,11 @@ for m in T['models']:
     if m['index'] and not float(m['low']) <= float(m['index']) <= float(m['high']): fail(f'{n}: index outside its interval')
     for k in ('input_price', 'output_price'):
         if m[k] and float(m[k]) < 0: fail(f'{n}: {k}')
+    if bool(m['released']) != m['release_url'].startswith('https://'): fail(f'{n}: a release date needs an https release_url, and the reverse')
+    if m['released']:
+        try: day = datetime.datetime.strptime(m['released'], '%Y-%m-%d').date()
+        except ValueError: fail(f'{n}: released must be YYYY-MM-DD')
+        if m['released'] != day.isoformat() or day > datetime.date.today() + datetime.timedelta(days=1): fail(f'{n}: released')
     if any(m[k] not in STATUS for k in ('hk', 'cn', 'kr', 'jp')): fail(f'{n}: region status')
 names = [b['benchmark'] for b in T['benchmarks']]
 if len(names) != len(set(names)): fail('duplicate benchmark')
@@ -82,4 +87,5 @@ for p in T['infra']:
     if p['status'] not in {'Official weights', 'Compressed build', 'None confirmed'}: fail(f'{at}: status')
     if not p['setup'] or (p['status'] == 'None confirmed') == bool(p['where']): fail(f'{at}: setup or where')
 no_plan = sorted(m for m in op if any((m, a) not in plans for a in areas))
-print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores, {len(vals)} Vals Index scores; open-weight without hardware: {sorted(op - hw) or 'none'}; without a setup for every region: {no_plan or 'none'}")
+undated = [m['model'] for m in T['models'] if not m['released']]
+print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores, {len(vals)} Vals Index scores; open-weight without hardware: {sorted(op - hw) or 'none'}; without a setup for every region: {no_plan or 'none'}; without a release date: {undated or 'none'}")
