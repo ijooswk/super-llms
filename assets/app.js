@@ -1,6 +1,7 @@
 (() => {
-const S = {type: '', region: '', sort: 'index', dir: -1, open: '', task: ''};
+const S = {type: '', region: '', sort: 'index', dir: -1, open: '', col: 'eci', colDir: -1, all: false};
 const BAND = 3;
+const TOP = 10;
 const mix = (r) => r.input_price === null || r.output_price === null ? null : (3 * r.input_price + +r.output_price) / 4;
 const score = (v) => num(v) === null ? 'Unverified' : (+v).toFixed(1);
 const byScore = (a, b) => (num(b.index) ?? -1) - (num(a.index) ?? -1);
@@ -47,8 +48,9 @@ const gb = (v) => (+v).toLocaleString('en-US') + 'GB';
 const mark = (e, source, field, where) => { e.dataset.source = source; e.dataset.field = field; e.dataset.where = where; return e; };
 const openModel = (name, jump) => {
   S.open = S.open === name && !jump ? '' : name;
-  dash.draw('bars');
-  document.querySelectorAll('.sl-row').forEach((b) => {
+  if (jump) S.all = true;
+  dash.draw('scores');
+  document.querySelectorAll('.sl-model').forEach((b) => {
     if (b.dataset.model !== name) return;
     b.focus({preventScroll: true});
     if (jump) b.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
@@ -60,11 +62,11 @@ const jumpTo = (name) => {
     S.type = ''; S.region = '';
     document.querySelectorAll('[data-sl-type]').forEach((b) => b.setAttribute('aria-pressed', String(!b.dataset.slType)));
     document.querySelectorAll('.sl-region').forEach((s) => { s.value = ''; });
-    dash.draw('scatter'); dash.draw('task-ranks'); dash.draw('vals-ranks'); dash.draw('rows');
+    dash.draw('scatter'); dash.draw('rows');
   }
   openModel(name, true);
 };
-const detail = (r) => {
+const detail = (r, cols) => {
   const box = node('div', 'sl-detail'); box.id = 'model-detail';
   const eq = dash.data('equivalents'), hw = dash.data('hardware');
   const peers = eq.status === 'ok' ? eq.data.filter((e) => e.model === r.model) : [];
@@ -79,7 +81,15 @@ const detail = (r) => {
     d.append(b, v, node('span', 'sl-meta', meta.join(' · ')));
     return d;
   };
-  const cols = node('div', 'sl-cols');
+  const grid = node('div', 'sl-cols');
+
+  const marks = node('section'), list = node('dl', 'sl-dl');
+  marks.append(node('h3', 'sl-h3', 'Scores and error ranges'));
+  cols.filter((c) => c.range).forEach((c) => {
+    const v = c.get(r.model), e = v === null ? null : c.range(r.model);
+    list.append(node('dt', '', c.name), node('dd', '', v === null ? 'No published result' : c.fmt(v) + (e ? ` (${e})` : '')));
+  });
+  marks.append(list);
 
   const same = node('section');
   same.append(node('h3', 'sl-h3', 'Comparable models (±' + BAND + ' pts)'));
@@ -108,8 +118,8 @@ const detail = (r) => {
     hard.append(m, dl);
   } else if (hw.status === 'error') hard.append(node('p', 'sl-sub', 'Could not load the data.'));
   else hard.append(node('p', 'sl-sub', r.type === 'Proprietary' ? 'Available only through an API, so it cannot be self-hosted. If you need to self-host, see the minimum memory of the closest open-weight models.' : 'Weight availability is unverified, so hardware requirements cannot be shown.'));
-  cols.append(...(h ? [hard, same, open] : [same, open, hard]));
-  box.append(cols);
+  grid.append(marks, ...(h ? [hard, same, open] : [same, open, hard]));
+  box.append(grid);
   return box;
 };
 
@@ -124,104 +134,108 @@ dash.draw('asof', (el) => {
   el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r.checked) : '—';
 });
 
-dash.draw('bars', (el) => {
-  const g = dash.data('models');
-  if (waiting(el, g)) return;
-  const rows = picked(g.data).sort(byScore);
+dash.draw('scores', (el) => {
+  const sets = ['models', 'tasks', 'task_scores', 'vals_index', 'hardware'].map(dash.data);
+  const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
+  if (bad) return waiting(el, bad);
+  const [models, tasks, taskScores, vals, hw] = sets.map((g) => g.data);
+  const column = (key, name, rows, value, fmt, opts) => {
+    const at = new Map(rows.map((r) => [r.model, r]));
+    const get = (m) => at.has(m) ? value(at.get(m)) : null;
+    const all = rows.map(value).filter((v) => v !== null), max = d3.max(all) ?? 1;
+    const min = opts.from ?? (d3.min(all) ?? 0) - (max - (d3.min(all) ?? 0)) * .15;
+    return {key, name, get, fmt, bar: opts.range && ((v) => max === min ? 100 : Math.max(2, 100 * (v - min) / (max - min))),
+      range: opts.range && ((m) => opts.range(at.get(m))), source: opts.source, field: opts.field, where: opts.where || ''};
+  };
+  const percent = (v) => (Math.round(v * 10) / 10).toFixed(1) + '%';
+  const spread = (r) => num(r.stderr) === null ? '' : '±' + (+r.stderr).toFixed(1);
+  const cols = [
+    column('eci', 'Capability (ECI)', models, (r) => num(r.index), score, {source: 'models', field: 'index',
+      range: (r) => num(r.low) === null || num(r.high) === null ? '' : score(r.low) + '–' + score(r.high)}),
+    ...tasks.map((t) => column('task:' + t.task, t.task, taskScores.filter((s) => s.task === t.task), (r) => num(r.score), percent,
+      {source: 'task_scores', field: 'score', where: 'task=' + t.task + '&', range: spread, from: 0})),
+    column('vals', 'Vals Index', vals, (r) => num(r.score), percent, {source: 'vals_index', field: 'score', range: spread}),
+    column('mix', 'Blended price', models, mix, usd, {source: 'models', field: 'mix'}),
+    column('mem', 'Min. memory', hw, (r) => num(r.min_memory_gb), gb, {source: 'hardware', field: 'min_memory_gb'})];
+  const by = cols.find((c) => c.key === S.col) || cols[0];
+  const rows = picked(models).sort((a, b) => {
+    const p = by.get(a.model), q = by.get(b.model);
+    if (p === null || q === null) return (p === null) - (q === null) || byScore(a, b);
+    return (p - q) * S.colDir || byScore(a, b);
+  });
   if (!rows.length) return message(el, 'No models match the filters.');
-  const at = d3.scaleLinear().domain([d3.min(g.data, (r) => num(r.low) ?? Infinity) - 1, d3.max(g.data, (r) => num(r.high) ?? 0) + 1]).range([0, 100]);
-  el.replaceChildren(...rows.flatMap((r) => {
-    const row = document.createElement('button'); row.type = 'button'; row.className = 'sl-row'; row.dataset.model = r.model;
-    const isOpen = S.open === r.model;
-    row.setAttribute('aria-expanded', String(isOpen)); if (isOpen) row.setAttribute('aria-controls', 'model-detail');
-    row.onclick = () => openModel(r.model);
-    const name = document.createElement('span'); name.textContent = r.model;
-    const track = node('span', 'sl-track');
-    if (num(r.index) !== null) {
-      const range = node('span', 'sl-range'), dot = node('span', 'sl-dot');
-      range.style.left = at(+r.low) + '%'; range.style.width = (at(+r.high) - at(+r.low)) + '%'; range.style.background = color(r.type);
-      dot.style.left = at(+r.index) + '%'; dot.style.background = color(r.type);
-      track.append(range, dot);
-      track.title = `90% interval ${score(r.low)}–${score(r.high)}`;
-    }
-    const val = document.createElement('span'); val.className = 'sl-val'; val.textContent = num(r.index) === null ? '—' : score(r.index);
-    val.dataset.source = 'models'; val.dataset.field = 'index'; val.dataset.where = 'model=' + r.model;
-    row.append(name, track, val);
-    return isOpen ? [row, detail(r)] : [row];
-  }));
-});
 
-const taskNow = (tasks) => tasks.find((t) => t.task === S.task) || tasks[0];
-dash.draw('task-tabs', (el) => {
+  const table = node('table', 'sl-table sl-scores'), thead = node('thead'), tbody = node('tbody'), head = node('tr');
+  head.append(node('th', '', 'Model'), ...cols.map((c) => {
+    const th = node('th', 'sl-num'), b = node('button', 'sl-sort', c.name); b.type = 'button';
+    th.setAttribute('aria-sort', c !== by ? 'none' : S.colDir < 0 ? 'descending' : 'ascending');
+    b.onclick = () => {
+      S.colDir = S.col === c.key ? -S.colDir : c.range ? -1 : 1;
+      S.col = c.key;
+      dash.draw('scores');
+      el.querySelector('[aria-sort$="ending"] button').focus({preventScroll: true});
+    };
+    th.append(b);
+    return th;
+  }));
+  // Start with the top rows, unless that would hide only one or two.
+  const short = !S.all && rows.length > TOP + 2;
+  (short ? rows.slice(0, TOP) : rows).forEach((r) => {
+    const tr = node('tr'), first = node('td'), sw = node('i', 'sl-sw'), b = node('button', 'sl-open sl-model', r.model);
+    const isOpen = S.open === r.model;
+    tr.dataset.key = r.model;
+    sw.style.background = color(r.type); sw.title = r.type;
+    b.type = 'button'; b.dataset.model = r.model; b.onclick = () => openModel(r.model);
+    b.setAttribute('aria-expanded', String(isOpen)); if (isOpen) b.setAttribute('aria-controls', 'model-detail');
+    first.append(sw, b);
+    tr.append(first, ...cols.map((c) => {
+      const v = c.get(r.model);
+      const none = c.key === 'eci' || c.key === 'mix' ? 'Unverified' : c.key === 'mem' ? (r.type === 'Proprietary' ? 'API only' : 'Unverified') : '—';
+      const td = mark(node('td', v === null ? 'sl-num sl-unk' : 'sl-num', v === null ? none : c.fmt(v)), c.source, c.field, c.where + 'model=' + r.model);
+      if (v !== null && c.bar) {
+        td.classList.add('sl-fill');
+        td.style.setProperty('--w', c.bar(v) + '%'); td.style.setProperty('--c', color(r.type));
+        const e = c.range(r.model); if (e) td.title = 'Error range: ' + e;
+      }
+      return td;
+    }));
+    tbody.append(tr);
+    if (isOpen) {
+      const line = node('tr'), td = node('td', 'sl-drop'), box = detail(r, cols);
+      td.colSpan = cols.length + 1;
+      box.style.width = (el.clientWidth - 2) + 'px';
+      td.append(box); line.append(td); tbody.append(line);
+    }
+  });
+  thead.append(head); table.append(thead, tbody);
+  const wrap = node('div', 'sl-wrap'); wrap.append(table);
+  const out = [wrap];
+  if (rows.length > TOP + 2) {
+    const b = node('button', 'sl-btn sl-all', short ? `Show all ${rows.length} models` : `Show top ${TOP}`); b.type = 'button';
+    b.onclick = () => { S.all = !S.all; dash.draw('scores'); el.querySelector('.sl-all').focus({preventScroll: true}); };
+    out.push(b);
+  }
+  const left = el.querySelector('.sl-wrap')?.scrollLeft || 0;
+  el.replaceChildren(...out);
+  wrap.scrollLeft = left;
+});
+dash.draw('task-notes', (el) => {
   const g = dash.data('tasks');
   if (waiting(el, g)) return;
   el.replaceChildren(...g.data.map((t) => {
-    const b = node('button', 'sl-btn', t.task); b.type = 'button';
-    b.setAttribute('aria-pressed', String(t === taskNow(g.data)));
-    b.onclick = () => {
-      S.task = t.task;
-      [...el.children].forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-      dash.draw('task-ranks');
-    };
-    return b;
+    const li = node('li'), a = node('a', 'sl-link', t.benchmark); a.href = t.source_url; a.target = '_blank'; a.rel = 'noopener';
+    li.append(node('b', '', t.task + '.'), ' ', a, ': ' + t.measures);
+    return li;
   }));
 });
 dash.draw('task-asof', (el) => {
   const g = dash.data('task_scores');
   el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r.checked) : '—';
 });
-// Ranked score list for the models that match the filters, then the models without a result.
-const ranking = (all, models, noneLabel, tag) => {
-  const shown = picked(models);
-  const type = new Map(shown.map((m) => [m.model, m.type]));
-  const rows = all.filter((s) => type.has(s.model)).sort((a, b) => b.score - a.score);
-  const list = node('ol', 'sl-ranks');
-  list.append(...rows.map((r) => {
-    const li = node('li', 'sl-rank');
-    const b = node('button', 'sl-open', r.model); b.type = 'button'; b.onclick = () => jumpTo(r.model);
-    const track = node('span', 'sl-track'), dot = node('span', 'sl-dot'), c = color(type.get(r.model));
-    if (r.err !== null) {
-      const range = node('span', 'sl-range'), lo = Math.max(0, r.score - r.err), hi = Math.min(100, r.score + r.err);
-      range.style.left = lo + '%'; range.style.width = (hi - lo) + '%'; range.style.background = c;
-      track.title = `Standard error ±${r.err.toFixed(1)}`;
-      track.append(range);
-    }
-    dot.style.left = r.score + '%'; dot.style.background = c;
-    track.append(dot);
-    li.append(node('span', 'sl-val', String(1 + all.filter((o) => o.score > r.score).length)), b, track,
-      tag(r, node('span', 'sl-val', (Math.round(r.score * 10) / 10).toFixed(1) + '%')));
-    return li;
-  }));
-  const none = shown.filter((m) => !all.some((s) => s.model === m.model)).map((m) => m.model);
-  const out = [rows.length ? list : node('p', 'sl-sub', 'No scored models match the filters.')];
-  if (none.length) { const p = node('p', 'sl-sub', noneLabel + ': ' + none.join(', ')); p.style.marginBottom = '12px'; out.push(p); }
-  return out;
-};
-dash.draw('task-ranks', (el) => {
-  const sets = ['tasks', 'task_scores', 'models'].map(dash.data);
-  const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
-  if (bad) return waiting(el, bad);
-  const [tasks, scores, models] = sets.map((g) => g.data);
-  const t = taskNow(tasks);
-  const all = scores.filter((s) => s.task === t.task).map((s) => ({model: s.model, score: +s.score, err: num(s.stderr)}));
-  const about = node('p', 'sl-sub');
-  const a = node('a', 'sl-link', t.benchmark); a.href = t.source_url; a.target = '_blank'; a.rel = 'noopener';
-  about.append(a, ': ' + t.measures);
-  el.replaceChildren(about, ...ranking(all, models, 'No published result', (r, e) => mark(e, 'task_scores', 'score', 'task=' + t.task + '&model=' + r.model)));
-});
 dash.draw('vals-meta', (el) => {
   const g = dash.data('vals_index');
   el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r[el.dataset.field]) : '—';
 });
-dash.draw('vals-ranks', (el) => {
-  const sets = ['vals_index', 'models'].map(dash.data);
-  const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
-  if (bad) return waiting(el, bad);
-  const [scores, models] = sets.map((g) => g.data);
-  const all = scores.map((s) => ({model: s.model, score: +s.score, err: num(s.stderr)}));
-  el.replaceChildren(...ranking(all, models, 'No ' + scores[0].version + ' result for this model version', (r, e) => mark(e, 'vals_index', 'score', 'model=' + r.model)));
-});
-
 dash.draw('scatter', (el) => {
   const g = dash.data('models');
   if (waiting(el, g)) return;
@@ -231,7 +245,7 @@ dash.draw('scatter', (el) => {
   const x = d3.scaleLog().domain([0.1, 25]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([150, 177]).range([H - m.b, m.t]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Scatter plot of blended price and ECI score. Values are in the comparison table below.');
+    .attr('aria-label', 'Scatter plot of blended price and ECI score. Values are in the score table above.');
   y.ticks(5).forEach((t) => {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.35em').attr('text-anchor', 'end').text(t);
@@ -388,7 +402,7 @@ dash.draw('strip', (el) => {
   el.replaceChildren(svg.node(), tip);
 });
 
-const redraw = () => ['bars', 'task-ranks', 'vals-ranks', 'scatter', 'rows'].forEach((n) => dash.draw(n));
+const redraw = () => ['scores', 'scatter', 'rows'].forEach((n) => dash.draw(n));
 document.querySelectorAll('[data-sl-c]').forEach((s) => { s.style.background = color(s.dataset.slC); });
 const btns = document.querySelectorAll('[data-sl-type]');
 btns.forEach((b) => b.addEventListener('click', () => {
@@ -405,4 +419,18 @@ heads.forEach((h) => h.querySelectorAll('button').forEach((b) => b.addEventListe
   heads.forEach((o) => o.setAttribute('aria-sort', o === h ? (S.dir < 0 ? 'descending' : 'ascending') : 'none'));
   dash.draw('rows');
 })));
+
+// Charts need a visible container to measure, and links can point inside a closed section.
+document.querySelectorAll('.sl-fold').forEach((d) => d.addEventListener('toggle', () => { if (d.open) dash.draw('strip'); }));
+const reveal = () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  for (let d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  target.scrollIntoView();
+};
+addEventListener('hashchange', reveal);
+// The first jump waits for the data, because rows that load later would push the target down.
+const settled = () => ['models', 'hardware', 'tasks', 'task_scores', 'vals_index', 'regions', 'benchmarks'].every((id) => dash.data(id).status !== 'loading');
+const first = () => settled() ? reveal() : setTimeout(first, 50);
+if (location.hash) first();
 })();

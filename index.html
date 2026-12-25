@@ -47,40 +47,28 @@
     </select>
   </div>
 
-  <section class="sl-card" id="chart-index" data-embeddable>
-    <h2 class="sl-h2">Capability index</h2>
-    <p class="sl-sub">Dots show ECI scores and bars show 90% credible intervals. Select a model to see comparable models and minimum hardware. <a class="sl-link" href="#index-method">How the index is calculated</a></p>
+  <section class="sl-card" id="score-table" data-embeddable>
+    <span id="chart-index"></span><span id="task-rankings"></span><span id="vals-index"></span>
+    <h2 class="sl-h2">Scores by model</h2>
+    <p class="sl-sub">Select a column heading to sort, or a model for its error ranges, comparable models and minimum hardware. Bars compare models within one column only. Models with close scores may not differ. <a class="sl-link" href="#index-method">How the capability index is calculated</a></p>
     <div class="sl-legend">
       <span class="sl-key"><i class="sl-sw" data-sl-c="Proprietary"></i>Proprietary</span>
       <span class="sl-key"><i class="sl-sw" data-sl-c="Open-weight"></i>Open-weight</span>
       <span class="sl-key"><i class="sl-sw" data-sl-c="Weights unverified"></i>Weights unverified</span>
     </div>
-    <div class="sl-bars" data-draw="bars" data-source="models equivalents hardware"></div>
-  </section>
-
-  <section class="sl-card" id="task-rankings" data-embeddable>
-    <h2 class="sl-h2">Rankings by task</h2>
-    <p class="sl-sub">Each task uses one benchmark run by Epoch AI. Select a model for details.</p>
-    <div class="sl-bar sl-tasks" role="group" aria-label="Task" data-draw="task-tabs" data-source="tasks"></div>
-    <div class="sl-legend">
-      <span class="sl-key"><i class="sl-sw" data-sl-c="Proprietary"></i>Proprietary</span>
-      <span class="sl-key"><i class="sl-sw" data-sl-c="Open-weight"></i>Open-weight</span>
-      <span class="sl-key"><i class="sl-sw" data-sl-c="Weights unverified"></i>Weights unverified</span>
-    </div>
-    <div data-draw="task-ranks" data-source="tasks task_scores models"></div>
-    <p class="sl-sub">Scores are percentages from each model’s best published run. Bars show ±1 standard error, so models with overlapping bars may not differ. Ranks count every scored model on this page and do not change with the filters. Scores from different tasks are not comparable. Data collected <span data-draw="task-asof" data-source="task_scores" data-field="checked">—</span></p>
-  </section>
-
-  <section class="sl-card" id="vals-index" data-embeddable>
-    <h2 class="sl-h2">Vals Index: professional work</h2>
-    <p class="sl-sub">A separate index by Vals AI that tests models on finance, coding, legal and tax tasks. It is not part of ECI, and the two scales are not comparable. Select a model for details.</p>
-    <div class="sl-legend">
-      <span class="sl-key"><i class="sl-sw" data-sl-c="Proprietary"></i>Proprietary</span>
-      <span class="sl-key"><i class="sl-sw" data-sl-c="Open-weight"></i>Open-weight</span>
-      <span class="sl-key"><i class="sl-sw" data-sl-c="Weights unverified"></i>Weights unverified</span>
-    </div>
-    <div data-draw="vals-ranks" data-source="vals_index models"></div>
-    <p class="sl-sub">Scores are average accuracy, weighted by each sector’s share of US GDP: finance 52%, coding 37%, legal 8% and tax 3%. Bars show ±1 standard error, so models with overlapping bars may not differ. Ranks count only the scored models on this page and do not change with the filters. Most of the benchmarks are private, so outsiders cannot fully reproduce the results. Source: Vals AI, <a class="sl-link" href="https://www.vals.ai/benchmarks/vals_index">Vals Index</a> <span data-draw="vals-meta" data-source="vals_index" data-field="version">—</span>. Data collected <span data-draw="vals-meta" data-source="vals_index" data-field="checked">—</span></p>
+    <div data-draw="scores" data-source="models tasks task_scores vals_index hardware"></div>
+    <details class="sl-more" id="score-notes">
+      <summary>What each score measures</summary>
+      <ul class="sl-list">
+        <li><b>Capability (ECI).</b> The Epoch Capabilities Index, which combines results from many benchmarks. It is not a percentage. Error ranges are 90% credible intervals.</li>
+      </ul>
+      <ul class="sl-list" data-draw="task-notes" data-source="tasks"></ul>
+      <ul class="sl-list">
+        <li><b>Vals Index.</b> A separate index by Vals AI that tests models on finance, coding, legal and tax tasks. It is not part of ECI, and the two scales are not comparable. Scores are average accuracy, weighted by each sector’s share of US GDP: finance 52%, coding 37%, legal 8% and tax 3%. Most of the benchmarks are private, so outsiders cannot fully reproduce the results. Source: Vals AI, <a class="sl-link" href="https://www.vals.ai/benchmarks/vals_index">Vals Index</a> <span data-draw="vals-meta" data-source="vals_index" data-field="version">—</span>, collected <span data-draw="vals-meta" data-source="vals_index" data-field="checked">—</span>.</li>
+        <li>Coding, math, factual accuracy and visual reasoning each use one benchmark run by Epoch AI, and show the percentage from each model’s best published run, collected <span data-draw="task-asof" data-source="task_scores" data-field="checked">—</span>. Scores from different columns are not comparable.</li>
+        <li>Error ranges for task scores and the Vals Index are ±1 standard error. A dash means no published result for that model version.</li>
+      </ul>
+    </details>
   </section>
 
   <section class="sl-card" id="chart-cost" data-embeddable>
@@ -93,6 +81,10 @@
     </div>
     <div class="sl-scatter" data-draw="scatter" data-source="models"></div>
   </section>
+
+  <details class="sl-fold" id="more-models">
+    <summary>Prices, licenses and regional availability</summary>
+    <div class="sl-stack">
 
   <section class="sl-card" id="table-models">
     <h2 class="sl-h2">Model comparison</h2>
@@ -140,6 +132,13 @@
     </div>
   </section>
 
+    </div>
+  </details>
+
+  <details class="sl-fold" id="more-method">
+    <summary>Methodology and terms</summary>
+    <div class="sl-stack">
+
   <section class="sl-card" id="index-method" data-embeddable>
     <h2 class="sl-h2">How the capability index is calculated</h2>
     <p class="sl-p">The index is the Epoch Capabilities Index (ECI), calculated by Epoch AI. This page displays the published scores and does not calculate its own. ECI combines results from many benchmarks into one score, using a statistical model rather than an average.</p>
@@ -167,14 +166,14 @@
         <h3 class="sl-h3">Reading the score</h3>
         <ul class="sl-list">
           <li>ECI is not a percentage and has no maximum. Only differences between models are meaningful.</li>
-          <li>The score is the average of the estimated range, and the bar is the 90% credible interval: given the model and data, there is a 90% probability that the value lies inside it.</li>
+          <li>The score is the average of the estimated range, and the error range is the 90% credible interval: given the model and data, there is a 90% probability that the value lies inside it.</li>
           <li>All models are fitted together, so a score can move when other models or benchmarks are added.</li>
         </ul>
       </section>
       <section>
         <h3 class="sl-h3">Limitations</h3>
         <ul class="sl-list">
-          <li>One number cannot show strengths in individual areas such as coding or math. See <a class="sl-link" href="#task-rankings">rankings by task</a>. A specialized model can score low overall.</li>
+          <li>One number cannot show strengths in individual areas such as coding or math. See the <a class="sl-link" href="#task-rankings">task scores</a>. A specialized model can score low overall.</li>
           <li>Some results are reported by model developers, who may publish only favorable ones.</li>
           <li>Developers can optimize for well-known benchmarks, which can overstate a model’s ability.</li>
         </ul>
@@ -216,6 +215,9 @@
       <li>Gemini prices come from Google’s official price list. Other prices come from provider documents and secondary price comparisons. Check the provider’s price list before signing a contract.</li>
       <li>Open-weight status was checked against Hugging Face repositories and provider materials.</li>
     </ul>
+  </details>
+
+    </div>
   </details>
 </div>
 <footer class="foot">Capability index: <a href="https://epoch.ai/eci">Epoch AI, Epoch Capabilities Index</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Task scores: <a href="https://epoch.ai/benchmarks">Epoch AI, Capabilities &amp; benchmarking</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Vals Index: <a href="https://www.vals.ai/benchmarks/vals_index">Vals AI</a> (© Vals AI, not covered by CC BY). All scores are rounded to one decimal place. This page was compiled from public sources with AI assistance and may contain errors. Check provider materials before making adoption decisions.</footer>
