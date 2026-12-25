@@ -1,5 +1,5 @@
 (() => {
-const S = {type: '', region: '', sort: 'index', dir: -1, open: '', infra: '', col: 'eci', colDir: -1, all: false, compare: []};
+const S = {type: '', region: '', sort: 'index', dir: -1, open: '', infra: '', col: 'eci', colDir: -1, all: false, harness: 'average', harnessDir: -1, harnessAll: false, compare: []};
 const BAND = 3;
 const TOP = 10;
 const MAX_COMPARE = 5;
@@ -375,6 +375,57 @@ dash.draw('vals-meta', (el) => {
   const g = dash.data('vals_index');
   el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r[el.dataset.field]) : '—';
 });
+// Harness table: one column per model, so only the harness changes within a column.
+const KNOWN = ['Claude Code', 'GitHub Copilot CLI', 'Codex', 'Kimi Code'];
+dash.draw('harnesses', (el) => {
+  const g = dash.data('harness_scores');
+  if (waiting(el, g)) return;
+  const models = [...d3.group(g.data, (r) => r.model)].map(([model, rs]) => ({model, effort: rs[0].effort}));
+  const rows = [...d3.group(g.data, (r) => r.harness)].map(([name, rs]) => ({name, at: new Map(rs.map((r) => [r.model, r])),
+    average: d3.mean(rs, (r) => +r.score), ties: rs.filter((r) => +r.rank === 1).length}));
+  const value = (r, k) => k === 'average' || k === 'ties' ? r[k] : num(r.at.get(k)?.score);
+  rows.sort((a, b) => (value(a, S.harness) - value(b, S.harness)) * S.harnessDir || b.average - a.average);
+  const table = node('table', 'sl-table sl-harness'), thead = node('thead'), tbody = node('tbody'), head = node('tr');
+  head.append(node('th', '', 'Harness'), ...[['average', 'Average'], ...models.map((m) => [m.model, m.model, m.effort + ' effort']), ['ties', 'Tied for first']].map(([k, name, sub]) => {
+    const th = node('th', 'sl-num'), b = button('sl-sort', name, () => {
+      S.harnessDir = S.harness === k ? -S.harnessDir : -1;
+      S.harness = k;
+      dash.draw('harnesses');
+      el.querySelector('[aria-sort$="ending"] button').focus({preventScroll: true});
+    });
+    th.setAttribute('aria-sort', k !== S.harness ? 'none' : S.harnessDir < 0 ? 'descending' : 'ascending');
+    th.append(b);
+    if (sub) th.append(node('span', 'sl-range', sub));
+    return th;
+  }));
+  // Short view: the top rows, plus widely used harnesses wherever they rank.
+  rows.forEach((r, i) => {
+    if (!S.harnessAll && i >= TOP && !KNOWN.includes(r.name)) return;
+    const tr = node('tr'), first = node('td');
+    first.append(node('span', 'sl-pos', String(i + 1)), r.name);
+    tr.append(first, node('td', 'sl-num', r.average.toFixed(1) + '%'), ...models.map((m) => {
+      const s = r.at.get(m.model);
+      if (!s) return node('td', 'sl-num sl-unk', '—');
+      const td = mark(node('td', 'sl-num sl-fill'), 'harness_scores', 'score', 'harness=' + r.name + '&model=' + m.model);
+      td.style.setProperty('--w', s.score + '%'); td.style.setProperty('--c', 'var(--color-fg-muted)');
+      td.title = `Error range: ${(+s.low).toFixed(1)}–${(+s.high).toFixed(1)}%`;
+      td.append(node(+s.rank === 1 ? 'b' : 'span', '', (+s.score).toFixed(1) + '%'), node('span', 'sl-range', '$' + (+s.cost_per_solved).toFixed(2)));
+      return td;
+    }), node('td', 'sl-num', `${r.ties} of ${models.length}`));
+    tbody.append(tr);
+  });
+  thead.append(head); table.append(thead, tbody);
+  const wrap = node('div', 'sl-wrap'), left = el.querySelector('.sl-wrap')?.scrollLeft || 0;
+  wrap.append(table);
+  el.replaceChildren(wrap, button('sl-btn sl-all', S.harnessAll ? 'Show fewer' : `Show all ${rows.length} harnesses`, () => {
+    S.harnessAll = !S.harnessAll; dash.draw('harnesses'); el.querySelector('.sl-all').focus({preventScroll: true});
+  }));
+  wrap.scrollLeft = left;
+});
+dash.draw('harness-meta', (el) => {
+  const g = dash.data('harness_scores');
+  el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r[el.dataset.field]) : '—';
+});
 dash.draw('scatter', (el) => {
   const g = dash.data('models');
   if (waiting(el, g)) return;
@@ -569,7 +620,7 @@ const reveal = () => {
 };
 addEventListener('hashchange', reveal);
 // The first jump waits for the data, because rows that load later would push the target down.
-const settled = () => ['models', 'hardware', 'tasks', 'task_scores', 'vals_index', 'regions', 'benchmarks', 'infra', 'infra_regions'].every((id) => dash.data(id).status !== 'loading');
+const settled = () => ['models', 'hardware', 'tasks', 'task_scores', 'vals_index', 'regions', 'benchmarks', 'infra', 'infra_regions', 'harness_scores'].every((id) => dash.data(id).status !== 'loading');
 const first = () => settled() ? reveal() : setTimeout(first, 50);
 if (location.hash) first();
 })();

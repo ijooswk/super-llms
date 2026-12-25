@@ -8,6 +8,7 @@ COLS = {
     'tasks': 'task,benchmark,source_file,measures,source_url',
     'task_scores': 'task,model,score,stderr,checked',
     'vals_index': 'model,score,stderr,version,source_url,checked',
+    'harness_scores': 'harness,model,effort,score,low,high,rank,cost_per_solved,release,checked',
     'infra': 'model,region,status,setup,where,note,source_url,cloud_url,checked',
     'infra_regions': 'region,name,rules,rules_url,checked',
     'regions': 'provider,hk,cn,kr,jp,basis,source_url',
@@ -65,6 +66,18 @@ for v in T['vals_index']:
     if n not in seen: fail(f'Vals Index, {n}: model is not in models.csv')
     if not 0 <= float(v['score']) <= 100: fail(f'Vals Index, {n}: score')
     if v['stderr'] and float(v['stderr']) < 0: fail(f'Vals Index, {n}: stderr')
+runs = T['harness_scores']
+tools, bases = {r['harness'] for r in runs}, {r['model'] for r in runs}
+if len({(r['harness'], r['model']) for r in runs}) != len(runs) or len(runs) != len(tools) * len(bases): fail('harness_scores: expected every harness once per model')
+if len(tools) < 5: fail('too few harnesses')
+if len({r['release'] for r in runs}) != 1: fail('harness_scores: releases must not be mixed')
+if len({(r['model'], r['effort']) for r in runs}) != len(bases): fail('harness_scores: one effort per model')
+for r in runs:
+    at = f"harness_scores, {r['harness']}, {r['model']}"
+    if not 0 <= float(r['low']) <= float(r['score']) <= float(r['high']) <= 100: fail(f'{at}: score outside its interval')
+    if int(r['rank']) < 1 or float(r['cost_per_solved']) < 0: fail(f'{at}: rank or cost')
+for m in bases:
+    if not any(r['model'] == m and r['rank'] == '1' for r in runs): fail(f'harness_scores, {m}: nobody ranks first')
 for name, rows in T.items():
     for x in rows:
         if any('가' <= c <= '힣' for v in x.values() for c in v): fail(f'{name}: text must be in English: {x}')
@@ -88,4 +101,4 @@ for p in T['infra']:
     if not p['setup'] or (p['status'] == 'None confirmed') == bool(p['where']): fail(f'{at}: setup or where')
 no_plan = sorted(m for m in op if any((m, a) not in plans for a in areas))
 undated = [m['model'] for m in T['models'] if not m['released']]
-print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores, {len(vals)} Vals Index scores; open-weight without hardware: {sorted(op - hw) or 'none'}; without a setup for every region: {no_plan or 'none'}; without a release date: {undated or 'none'}")
+print(f"OK: {len(seen)} models, {len(hw)} hardware rows, {len(names)} benchmarks, {len(tasks)} tasks, {len(pairs)} task scores, {len(vals)} Vals Index scores, {len(tools)} harnesses on {len(bases)} models; open-weight without hardware: {sorted(op - hw) or 'none'}; without a setup for every region: {no_plan or 'none'}; without a release date: {undated or 'none'}")
