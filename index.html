@@ -50,7 +50,7 @@
   <section class="sl-card" id="score-table" data-embeddable>
     <span id="chart-index"></span><span id="task-rankings"></span><span id="vals-index"></span>
     <h2 class="sl-h2">Scores by model</h2>
-    <p class="sl-sub">Select a column heading to sort, or a model for its error ranges, comparable models, minimum hardware and recommended setup by region. Bars compare models within one column only. Models with close scores may not differ. <a class="sl-link" href="#index-method">How the capability index is calculated</a></p>
+    <p class="sl-sub">Select a column heading to sort, or a model for its error ranges, comparable models, minimum hardware and recommended setup by region. The date under each model is its release date. Bars compare models within one column only. Models with close scores may not differ. <a class="sl-link" href="#index-method">How the capability index is calculated</a></p>
     <div class="sl-legend">
       <span class="sl-key"><i class="sl-sw" data-sl-c="Proprietary"></i>Proprietary</span>
       <span class="sl-key"><i class="sl-sw" data-sl-c="Open-weight"></i>Open-weight</span>
@@ -212,6 +212,7 @@
       <li>Comparable models: models within 3 ECI points. This compares overall scores only and does not imply equal ability in coding, languages, tool use or other individual skills.</li>
       <li>Min. memory: the memory needed to run the smallest published build. It is the floor for running the model and does not guarantee practical speed or quality. Index scores were not measured on quantized builds.</li>
       <li>Recommended minimum setup by region: the smallest setup found that suits business use and that a cloud provider lists in that region. Official weights means the model developer’s own weights. Compressed build means a smaller third-party version, which can lower quality. None confirmed means no suitable setup was found, not that none exists. Listed instance types can still be out of stock or need a quota. This is not legal advice: export rules depend on your company’s headquarters and change often, so confirm them, the model license and local AI and data laws before buying.</li>
+      <li>Release date: the day that exact model version first became generally available from its provider, in an app, an API or as downloadable weights. Limited-access previews do not count. Weights may have been published later.</li>
       <li>Blended price: (input price × 3 + output price) ÷ 4. Models use different numbers of tokens, so actual task costs may differ.</li>
       <li>Models with an Unverified score do not yet have an index published by Epoch AI.</li>
       <li>Gemini prices come from Google’s official price list. Other prices come from provider documents and secondary price comparisons. Check the provider’s price list before signing a contract.</li>

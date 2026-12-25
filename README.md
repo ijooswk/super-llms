@@ -9,7 +9,7 @@
 | 경로 | 내용 |
 | --- | --- |
 | `index.html`, `assets/` | 정적 페이지. 빌드 과정 없음 |
-| `data/models.csv` | 모델별 ECI 점수와 90% 신용구간, 토큰 가격, 라이선스, 지역별 상태 |
+| `data/models.csv` | 모델별 ECI 점수와 90% 신용구간, 토큰 가격, 라이선스, 지역별 상태, 출시일과 출처 |
 | `data/hardware.csv` | 오픈 웨이트 모델의 최소 메모리와 구성, 출처 |
 | `data/infra.csv` | 오픈 웨이트 모델의 지역별 권장 최소 구성, 제공 클라우드, 출처. 직접 갱신 |
 | `data/infra_regions.csv` | 지역별 수출 규제 요약과 출처. 직접 갱신 |
@@ -34,6 +34,7 @@ http://localhost:8000 에서 확인합니다.
 - `index`, `low`, `high`: Epoch Capabilities Index 점수와 90% 신용구간(credible interval)
 - `difficulty`: Epoch AI가 추정한 벤치마크 난이도. ECI와 같은 척도. 빈 값은 Epoch AI 데이터에 난이도가 없는 항목
 - `input_price`, `output_price`: 100만 토큰당 달러
+- `released`, `release_url`: 해당 모델 버전이 앱, API, 가중치 중 하나로 처음 일반 공개된 날짜(YYYY-MM-DD)와 출처. 일부 대상의 제한 공개는 제외. 공급사 공식 자료를 우선하며, 가중치 공개일은 더 늦을 수 있음. Mistral 5는 공급사가 미리보기로 공개한 날짜
 - 페이지와 CSV의 텍스트는 영어로 작성. `type`과 지역 상태의 허용 값은 `scripts/validate.py`에 정의
 - 빈 값: 확인하지 못한 항목. 추정값을 넣지 않음
 - `Self-host`: 가중치를 내려받아 운영 가능. 라이선스 및 법률 적합성은 별도 확인 필요
@@ -59,6 +60,7 @@ http://localhost:8000 에서 확인합니다.
 - DeepSeek 가격: https://atomicagent.io/blog/deepseek-v4-1-flash-1214/ (2차 출처)
 - Mistral 가격·라이선스: https://technspire.com/en/blog/mistral-5-is-open-weight-until-the-group-earns-1-billion
 - Kimi·Qwen·GLM 가격, Alibaba 리전: https://agentpedia.codes/blog/where-to-run-deepseek-kimi-qwen-glm-api-providers (2차 출처)
+- 출시일: `data/models.csv`의 `release_url`. Tencent Hy4는 보도자료 전재본, Qwen4 35B A3B는 2차 출처
 - 가중치 공개 여부: 각 공급사의 Hugging Face 저장소
 - Amazon Ergo 가격: https://huggingface.co/Amazon-FMR/Ergo
 - 하드웨어: `data/hardware.csv`의 `source_url`
