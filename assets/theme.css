@@ -122,7 +122,7 @@ html:has(.sl-dialog[open]){overflow:hidden}
 .sl-compare th,.sl-compare td{padding:6px 10px;white-space:normal}
 .sl-table.sl-compare th:first-child{box-sizing:border-box;width:var(--label);min-width:0;max-width:none;z-index:1}
 .sl-compare thead th{position:sticky;top:0;z-index:2;background:var(--color-panel);color:var(--color-fg);vertical-align:bottom}
-.sl-compare thead th:first-child{z-index:3}
+.sl-table.sl-compare thead th:first-child{z-index:3}
 .sl-compare thead .sl-sw{margin-right:6px}
 .sl-compare .sl-group th{padding-top:14px;color:var(--color-fg);white-space:nowrap}
 .sl-compare .sl-date{font-size:inherit;color:inherit}
