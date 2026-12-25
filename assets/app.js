@@ -1,5 +1,5 @@
 (() => {
-const S = {type: '', region: '', sort: 'index', dir: -1, open: ''};
+const S = {type: '', region: '', sort: 'index', dir: -1, open: '', task: ''};
 const BAND = 3;
 const mix = (r) => r.input_price === null || r.output_price === null ? null : (3 * r.input_price + +r.output_price) / 4;
 const score = (v) => num(v) === null ? 'Unverified' : (+v).toFixed(1);
@@ -60,7 +60,7 @@ const jumpTo = (name) => {
     S.type = ''; S.region = '';
     document.querySelectorAll('[data-sl-type]').forEach((b) => b.setAttribute('aria-pressed', String(!b.dataset.slType)));
     document.querySelectorAll('.sl-region').forEach((s) => { s.value = ''; });
-    dash.draw('scatter'); dash.draw('rows');
+    dash.draw('scatter'); dash.draw('task-ranks'); dash.draw('rows');
   }
   openModel(name, true);
 };
@@ -149,6 +149,60 @@ dash.draw('bars', (el) => {
     row.append(name, track, val);
     return isOpen ? [row, detail(r)] : [row];
   }));
+});
+
+const taskNow = (tasks) => tasks.find((t) => t.task === S.task) || tasks[0];
+dash.draw('task-tabs', (el) => {
+  const g = dash.data('tasks');
+  if (waiting(el, g)) return;
+  el.replaceChildren(...g.data.map((t) => {
+    const b = node('button', 'sl-btn', t.task); b.type = 'button';
+    b.setAttribute('aria-pressed', String(t === taskNow(g.data)));
+    b.onclick = () => {
+      S.task = t.task;
+      [...el.children].forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      dash.draw('task-ranks');
+    };
+    return b;
+  }));
+});
+dash.draw('task-asof', (el) => {
+  const g = dash.data('task_scores');
+  el.textContent = g.status === 'ok' && g.data.length ? d3.max(g.data, (r) => r.checked) : '—';
+});
+dash.draw('task-ranks', (el) => {
+  const sets = ['tasks', 'task_scores', 'models'].map(dash.data);
+  const bad = sets.find((g) => g.status === 'error') || sets.find((g) => g.status !== 'ok');
+  if (bad) return waiting(el, bad);
+  const [tasks, scores, models] = sets.map((g) => g.data);
+  const t = taskNow(tasks);
+  const all = scores.filter((s) => s.task === t.task).map((s) => ({model: s.model, score: +s.score, err: num(s.stderr)}));
+  const shown = picked(models);
+  const type = new Map(shown.map((m) => [m.model, m.type]));
+  const rows = all.filter((s) => type.has(s.model)).sort((a, b) => b.score - a.score);
+  const about = node('p', 'sl-sub');
+  const a = node('a', 'sl-link', t.benchmark); a.href = t.source_url; a.target = '_blank'; a.rel = 'noopener';
+  about.append(a, ': ' + t.measures);
+  const list = node('ol', 'sl-ranks');
+  list.append(...rows.map((r) => {
+    const li = node('li', 'sl-rank');
+    const b = node('button', 'sl-open', r.model); b.type = 'button'; b.onclick = () => jumpTo(r.model);
+    const track = node('span', 'sl-track'), dot = node('span', 'sl-dot'), c = color(type.get(r.model));
+    if (r.err !== null) {
+      const range = node('span', 'sl-range'), lo = Math.max(0, r.score - r.err), hi = Math.min(100, r.score + r.err);
+      range.style.left = lo + '%'; range.style.width = (hi - lo) + '%'; range.style.background = c;
+      track.title = `Standard error ±${r.err.toFixed(1)}`;
+      track.append(range);
+    }
+    dot.style.left = r.score + '%'; dot.style.background = c;
+    track.append(dot);
+    li.append(node('span', 'sl-val', String(1 + all.filter((o) => o.score > r.score).length)), b, track,
+      mark(node('span', 'sl-val', r.score.toFixed(1) + '%'), 'task_scores', 'score', 'task=' + t.task + '&model=' + r.model));
+    return li;
+  }));
+  const none = shown.filter((m) => !all.some((s) => s.model === m.model)).map((m) => m.model);
+  el.replaceChildren(about, rows.length ? list : node('p', 'sl-sub', 'No scored models match the filters.'));
+  if (none.length) { const p = node('p', 'sl-sub', 'No published result: ' + none.join(', ')); p.style.marginBottom = '12px'; el.append(p); }
 });
 
 dash.draw('scatter', (el) => {
@@ -317,7 +371,7 @@ dash.draw('strip', (el) => {
   el.replaceChildren(svg.node(), tip);
 });
 
-const redraw = () => ['bars', 'scatter', 'rows'].forEach((n) => dash.draw(n));
+const redraw = () => ['bars', 'task-ranks', 'scatter', 'rows'].forEach((n) => dash.draw(n));
 document.querySelectorAll('[data-sl-c]').forEach((s) => { s.style.background = color(s.dataset.slC); });
 const btns = document.querySelectorAll('[data-sl-type]');
 btns.forEach((b) => b.addEventListener('click', () => {

@@ -12,7 +12,10 @@
 | `data/models.csv` | 모델별 ECI 점수와 90% 신용구간, 토큰 가격, 라이선스, 지역별 상태 |
 | `data/hardware.csv` | 오픈 웨이트 모델의 최소 메모리와 구성, 출처 |
 | `data/benchmarks.csv` | ECI에 포함된 벤치마크, 실행 주체, 추정 난이도 |
+| `data/tasks.csv` | 작업별 순위에 쓰는 벤치마크와 설명, 출처 |
+| `data/task_scores.csv` | 작업별 모델 점수(%)와 표준오차. `scripts/update_task_scores.py`가 생성 |
 | `data/regions.csv` | 공급사 API의 홍콩·중국·한국·일본 지원 여부와 출처 |
+| `scripts/update_task_scores.py` | Epoch AI 데이터로 `data/task_scores.csv`를 다시 생성. `models.csv`나 `tasks.csv`를 바꾼 뒤 실행 |
 | `scripts/validate.py` | 데이터 검증. 갱신 후 커밋 전에 실행 |
 
 ## 로컬 실행
@@ -32,6 +35,7 @@ http://localhost:8000 에서 확인합니다.
 - 빈 값: 확인하지 못한 항목. 추정값을 넣지 않음
 - `Self-host`: 가중치를 내려받아 운영 가능. 라이선스 및 법률 적합성은 별도 확인 필요
 - `Region available`: 공급사 리전은 있으나 해당 모델의 제공 여부는 미확인
+- 작업별 순위: Epoch AI가 직접 실행한 벤치마크만 사용. 외부 기관이 측정한 결과는 원래 이용 조건이 적용되므로 넣지 않음. 여러 실행 중 최고 점수를 사용하고, 결과가 없는 모델은 행을 넣지 않음
 - 동급 모델: ECI 차이 3점 이내
 - `min_memory_gb`: 공개된 가장 작은 빌드의 실행 하한. 속도와 품질을 보장하지 않음
 
@@ -41,6 +45,7 @@ http://localhost:8000 에서 확인합니다.
 - 산출 방법론: https://epoch.ai/data/eci-documentation/methodology
 - 벤치마크 목록과 실행 주체: https://epoch.ai/data/eci-documentation/data
 - 벤치마크 난이도: https://epoch.ai/data/edi_scores.csv
+- 작업별 점수: Epoch AI, Capabilities & benchmarking, https://epoch.ai/benchmarks/use-this-data (CC BY 4.0)
 - Gemini 가격: https://aistudio.google.com/docs/pricing
 - Claude 가격: https://bearly.ai/guides/claude-api-pricing (2차 출처)
 - OpenAI 가격: https://bearly.ai/guides/openai-api-pricing, https://justpricing.com/openai-api-pricing (2차 출처)

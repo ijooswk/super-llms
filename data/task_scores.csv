@@ -1,0 +1,71 @@
+task,model,score,stderr,checked
+Coding,Claude Fable 5.2,98.89,1.11,2026-12-25
+Coding,Claude Haiku 5.5,78.89,8.05,2026-12-25
+Coding,GPT-6.1 Terra,76.67,9.32,2026-12-25
+Coding,GPT-6.2 Sol,70.00,11.06,2026-12-25
+Coding,Gemini 4 Neon,61.11,11.80,2026-12-25
+Coding,Gemini 4 Hydrogen,58.89,11.49,2026-12-25
+Coding,Grok 4.7,54.44,11.44,2026-12-25
+Coding,Qwen4 Max,47.78,11.25,2026-12-25
+Coding,Tencent Hy4,46.67,10.44,2026-12-25
+Coding,Kimi K3.1 Pro,43.33,10.39,2026-12-25
+Coding,GPT-6 Luna,26.67,9.03,2026-12-25
+Math,Claude Fable 5.2,95.09,1.28,2026-12-25
+Math,GPT-6.3 Astra,94.39,1.37,2026-12-25
+Math,GPT-6.2 Sol,92.63,1.55,2026-12-25
+Math,Gemini 4 Neon,91.23,1.68,2026-12-25
+Math,GPT-6.1 Terra,90.88,1.71,2026-12-25
+Math,Gemini 4 Carbon,90.53,1.74,2026-12-25
+Math,Gemini Helium,88.77,1.87,2026-12-25
+Math,Gemini 4 Hydrogen,88.07,1.92,2026-12-25
+Math,Tencent Hy4,83.16,2.22,2026-12-25
+Math,Mistral 5 Flash,82.11,2.27,2026-12-25
+Math,GPT-6 Luna,78.95,2.42,2026-12-25
+Math,Qwen4 Max,78.60,2.43,2026-12-25
+Math,Kimi K3.1 Pro,78.25,2.45,2026-12-25
+Math,Mistral 5 Nano,77.54,2.48,2026-12-25
+Math,Claude Haiku 5.5,75.09,2.57,2026-12-25
+Math,Amazon Ergo,69.82,2.72,2026-12-25
+Math,GLM-5.4,67.37,2.78,2026-12-25
+Math,GLM-5.3-Flash,55.79,2.95,2026-12-25
+Math,Grok 4.7,52.98,2.96,2026-12-25
+Math,Qwen4 35B A3B,49.47,2.97,2026-12-25
+Factual accuracy,Claude Fable 5.2,94.00,0.75,2026-12-25
+Factual accuracy,Claude Opus 5.6,89.10,0.99,2026-12-25
+Factual accuracy,Gemini 4 Carbon,77.70,1.32,2026-12-25
+Factual accuracy,GPT-6.3 Astra,76.40,1.34,2026-12-25
+Factual accuracy,Gemini 4 Neon,75.20,1.37,2026-12-25
+Factual accuracy,Gemini Helium,72.70,1.41,2026-12-25
+Factual accuracy,Claude Sonnet 5.6,72.40,1.41,2026-12-25
+Factual accuracy,Gemini 4 Hydrogen,70.90,1.44,2026-12-25
+Factual accuracy,GPT-6.2 Sol,70.80,1.44,2026-12-25
+Factual accuracy,Kimi K3.1 Pro,62.20,1.53,2026-12-25
+Factual accuracy,Tencent Hy4,61.30,1.54,2026-12-25
+Factual accuracy,GPT-6.1 Terra,57.30,1.56,2026-12-25
+Factual accuracy,Grok 4.7,56.00,1.57,2026-12-25
+Factual accuracy,Qwen4 Max,54.10,1.58,2026-12-25
+Factual accuracy,GPT-6 Luna,41.40,1.56,2026-12-25
+Factual accuracy,Amazon Ergo,39.30,1.55,2026-12-25
+Factual accuracy,GLM-5.4,37.00,1.53,2026-12-25
+Factual accuracy,Mistral 5 Flash,29.60,1.44,2026-12-25
+Factual accuracy,Claude Haiku 5.5,23.80,1.35,2026-12-25
+Factual accuracy,Mistral 5 Nano,14.70,1.12,2026-12-25
+Factual accuracy,Qwen4 35B A3B,12.90,1.06,2026-12-25
+Visual reasoning,Claude Opus 5.6,94.17,2.93,2026-12-25
+Visual reasoning,GPT-6.2 Sol,90.83,3.66,2026-12-25
+Visual reasoning,Claude Fable 5.2,90.00,3.91,2026-12-25
+Visual reasoning,GPT-6.3 Astra,89.17,3.96,2026-12-25
+Visual reasoning,Gemini 4 Neon,89.17,3.96,2026-12-25
+Visual reasoning,Claude Sonnet 5.6,87.50,4.22,2026-12-25
+Visual reasoning,GPT-6.1 Terra,79.17,5.08,2026-12-25
+Visual reasoning,Gemini 4 Carbon,77.50,5.37,2026-12-25
+Visual reasoning,Gemini Helium,76.67,5.24,2026-12-25
+Visual reasoning,Gemini 4 Hydrogen,57.50,6.27,2026-12-25
+Visual reasoning,Kimi K3.1 Pro,55.83,6.41,2026-12-25
+Visual reasoning,Claude Haiku 5.5,47.50,6.45,2026-12-25
+Visual reasoning,GPT-6 Luna,44.17,6.41,2026-12-25
+Visual reasoning,Tencent Hy4,39.17,6.19,2026-12-25
+Visual reasoning,Qwen4 Max,34.17,6.00,2026-12-25
+Visual reasoning,Qwen4 35B A3B,29.17,5.86,2026-12-25
+Visual reasoning,GLM-5.4,23.33,5.38,2026-12-25
+Visual reasoning,Grok 4.7,20.83,5.22,2026-12-25
