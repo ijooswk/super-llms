@@ -1,151 +1,175 @@
 harness,model,effort,score,low,high,rank,cost_per_solved,release,checked
-Oppi,GLM-5.3-Flash,high,70.45,64.19,76.71,1,0.28,0.1.23,2026-12-25
-Bionic,GLM-5.3-Flash,high,68.95,62.58,75.33,1,0.28,0.1.23,2026-12-25
-goose,GLM-5.3-Flash,high,67.72,61.31,74.13,1,0.26,0.1.23,2026-12-25
-MiniMax Code,GLM-5.3-Flash,high,67.03,60.58,73.48,1,0.27,0.1.23,2026-12-25
-OpenCode,GLM-5.3-Flash,high,66.15,59.65,72.64,5,0.25,0.1.23,2026-12-25
-Grok Build,GLM-5.3-Flash,high,66.00,59.45,72.55,5,0.26,0.1.23,2026-12-25
-Pi,GLM-5.3-Flash,high,65.07,58.52,71.62,5,0.24,0.1.23,2026-12-25
-GitHub Copilot CLI,GLM-5.3-Flash,high,64.64,58.09,71.20,5,0.45,0.1.23,2026-12-25
-fx,GLM-5.3-Flash,high,64.46,57.86,71.05,5,0.26,0.1.23,2026-12-25
-Crush,GLM-5.3-Flash,high,63.93,57.29,70.57,5,0.32,0.1.23,2026-12-25
-mini-swe-agent,GLM-5.3-Flash,high,63.93,57.29,70.57,5,0.35,0.1.23,2026-12-25
-Kimi Code,GLM-5.3-Flash,high,63.73,57.09,70.38,5,0.34,0.1.23,2026-12-25
-DeepSeek Harness,GLM-5.3-Flash,high,63.09,56.40,69.78,5,0.42,0.1.23,2026-12-25
-OpenHands SDK,GLM-5.3-Flash,high,62.91,56.32,69.50,5,0.27,0.1.23,2026-12-25
-ZCode,GLM-5.3-Flash,high,62.46,55.80,69.12,5,0.26,0.1.23,2026-12-25
-Hermes Agent,GLM-5.3-Flash,high,62.31,55.62,69.00,5,0.29,0.1.23,2026-12-25
-Cline,GLM-5.3-Flash,high,61.95,55.31,68.60,5,0.28,0.1.23,2026-12-25
-Antigravity CLI,GLM-5.3-Flash,high,61.50,54.79,68.21,5,0.54,0.1.23,2026-12-25
-Claude Code,GLM-5.3-Flash,high,61.50,54.79,68.21,5,0.30,0.1.23,2026-12-25
-OpenClaw,GLM-5.3-Flash,high,60.39,53.63,67.16,20,0.30,0.1.23,2026-12-25
-Mistral Vibe,GLM-5.3-Flash,high,59.09,52.28,65.89,20,0.27,0.1.23,2026-12-25
-Qwen Code,GLM-5.3-Flash,high,58.62,51.83,65.40,20,0.34,0.1.23,2026-12-25
-Reasonix,GLM-5.3-Flash,high,58.34,51.56,65.12,20,0.33,0.1.23,2026-12-25
-oh-my-pi,GLM-5.3-Flash,high,57.74,50.91,64.58,20,0.32,0.1.23,2026-12-25
-Codex,GLM-5.3-Flash,high,50.62,44.04,57.19,25,0.33,0.1.23,2026-12-25
-Oppi,DeepSeek V4.1 Flash,high,74.48,68.51,80.45,1,0.10,0.1.23,2026-12-25
-Grok Build,DeepSeek V4.1 Flash,high,71.64,65.45,77.83,1,0.10,0.1.23,2026-12-25
-DeepSeek Harness,DeepSeek V4.1 Flash,high,71.54,65.27,77.82,1,0.12,0.1.23,2026-12-25
-OpenHands SDK,DeepSeek V4.1 Flash,high,71.41,65.19,77.63,1,0.11,0.1.23,2026-12-25
-Codex,DeepSeek V4.1 Flash,high,70.53,64.25,76.81,1,0.09,0.1.23,2026-12-25
-Claude Code,DeepSeek V4.1 Flash,high,70.18,63.91,76.44,6,0.14,0.1.23,2026-12-25
-Antigravity CLI,DeepSeek V4.1 Flash,high,70.15,63.84,76.46,6,0.11,0.1.23,2026-12-25
-GitHub Copilot CLI,DeepSeek V4.1 Flash,high,69.79,63.53,76.05,6,0.09,0.1.23,2026-12-25
-OpenCode,DeepSeek V4.1 Flash,high,69.61,63.26,75.95,6,0.10,0.1.23,2026-12-25
-Kimi Code,DeepSeek V4.1 Flash,high,68.86,62.58,75.14,6,0.11,0.1.23,2026-12-25
-mini-swe-agent,DeepSeek V4.1 Flash,high,68.46,62.03,74.89,6,0.13,0.1.23,2026-12-25
-Cline,DeepSeek V4.1 Flash,high,68.41,62.07,74.74,6,0.11,0.1.23,2026-12-25
-Pi,DeepSeek V4.1 Flash,high,68.38,61.96,74.80,6,0.10,0.1.23,2026-12-25
-ZCode,DeepSeek V4.1 Flash,high,68.34,61.92,74.77,6,0.10,0.1.23,2026-12-25
-MiniMax Code,DeepSeek V4.1 Flash,high,67.95,61.56,74.34,6,0.10,0.1.23,2026-12-25
-fx,DeepSeek V4.1 Flash,high,67.14,60.72,73.56,6,0.12,0.1.23,2026-12-25
-Bionic,DeepSeek V4.1 Flash,high,66.41,59.98,72.83,18,0.10,0.1.23,2026-12-25
-Qwen Code,DeepSeek V4.1 Flash,high,65.87,59.41,72.32,6,0.12,0.1.23,2026-12-25
-goose,DeepSeek V4.1 Flash,high,65.46,58.90,72.02,18,0.10,0.1.23,2026-12-25
-Mistral Vibe,DeepSeek V4.1 Flash,high,65.45,58.93,71.98,18,0.11,0.1.23,2026-12-25
-OpenClaw,DeepSeek V4.1 Flash,high,65.01,58.40,71.62,18,0.10,0.1.23,2026-12-25
-Reasonix,DeepSeek V4.1 Flash,high,63.90,57.43,70.37,18,0.10,0.1.23,2026-12-25
-Hermes Agent,DeepSeek V4.1 Flash,high,63.39,56.73,70.05,18,0.11,0.1.23,2026-12-25
-Crush,DeepSeek V4.1 Flash,high,61.92,55.24,68.60,24,0.10,0.1.23,2026-12-25
-oh-my-pi,DeepSeek V4.1 Flash,high,61.72,55.06,68.39,24,0.13,0.1.23,2026-12-25
-mini-swe-agent,Mistral 5 Nano,high,77.83,72.11,83.55,1,0.06,0.1.23,2026-12-25
-GitHub Copilot CLI,Mistral 5 Nano,high,77.79,72.10,83.47,1,0.09,0.1.23,2026-12-25
-Bionic,Mistral 5 Nano,high,77.49,71.73,83.24,1,0.08,0.1.23,2026-12-25
-Oppi,Mistral 5 Nano,high,77.49,71.73,83.24,1,0.09,0.1.23,2026-12-25
-goose,Mistral 5 Nano,high,77.36,71.72,83.00,1,0.10,0.1.23,2026-12-25
-Cline,Mistral 5 Nano,high,76.98,71.24,82.72,1,0.10,0.1.23,2026-12-25
-Codex,Mistral 5 Nano,high,76.79,71.02,82.55,1,0.10,0.1.23,2026-12-25
-Grok Build,Mistral 5 Nano,high,76.21,70.38,82.04,1,0.13,0.1.23,2026-12-25
-Hermes Agent,Mistral 5 Nano,high,75.94,70.11,81.77,1,0.12,0.1.23,2026-12-25
-Pi,Mistral 5 Nano,high,75.86,70.05,81.67,1,0.09,0.1.23,2026-12-25
-ZCode,Mistral 5 Nano,high,74.56,68.61,80.50,1,0.15,0.1.23,2026-12-25
-OpenCode,Mistral 5 Nano,high,74.52,68.56,80.48,1,0.15,0.1.23,2026-12-25
-Kimi Code,Mistral 5 Nano,high,74.18,68.19,80.16,1,0.16,0.1.23,2026-12-25
-fx,Mistral 5 Nano,high,73.74,67.86,79.62,14,0.12,0.1.23,2026-12-25
-Crush,Mistral 5 Nano,high,73.57,67.48,79.66,14,0.19,0.1.23,2026-12-25
-Antigravity CLI,Mistral 5 Nano,high,73.22,67.14,79.30,14,0.21,0.1.23,2026-12-25
-OpenHands SDK,Mistral 5 Nano,high,73.21,67.18,79.25,14,0.09,0.1.23,2026-12-25
-OpenClaw,Mistral 5 Nano,high,73.07,66.95,79.19,14,0.12,0.1.23,2026-12-25
-Claude Code,Mistral 5 Nano,high,72.74,66.80,78.68,14,0.26,0.1.23,2026-12-25
-DeepSeek Harness,Mistral 5 Nano,high,72.06,65.92,78.21,14,0.22,0.1.23,2026-12-25
-MiniMax Code,Mistral 5 Nano,high,71.55,65.47,77.63,14,0.09,0.1.23,2026-12-25
-oh-my-pi,Mistral 5 Nano,high,70.23,63.91,76.55,14,0.15,0.1.23,2026-12-25
-Mistral Vibe,Mistral 5 Nano,high,67.25,60.91,73.59,23,0.10,0.1.23,2026-12-25
-Reasonix,Mistral 5 Nano,high,64.27,57.95,70.59,23,0.22,0.1.23,2026-12-25
-Qwen Code,Mistral 5 Nano,high,38.01,33.26,42.76,25,0.30,0.1.23,2026-12-25
-Claude Code,Qwen4 35B A3B,high,61.86,55.13,68.58,1,0.09,0.1.23,2026-12-25
-OpenHands SDK,Qwen4 35B A3B,high,61.73,55.04,68.42,1,0.06,0.1.23,2026-12-25
-Qwen Code,Qwen4 35B A3B,high,60.00,53.24,66.77,1,0.07,0.1.23,2026-12-25
-DeepSeek Harness,Qwen4 35B A3B,high,59.90,53.11,66.69,1,0.08,0.1.23,2026-12-25
-Grok Build,Qwen4 35B A3B,high,59.74,52.95,66.53,1,0.09,0.1.23,2026-12-25
-ZCode,Qwen4 35B A3B,high,59.24,52.45,66.03,1,0.07,0.1.23,2026-12-25
-Kimi Code,Qwen4 35B A3B,high,59.22,52.53,65.91,1,0.06,0.1.23,2026-12-25
-fx,Qwen4 35B A3B,high,59.10,52.42,65.78,1,0.06,0.1.23,2026-12-25
-goose,Qwen4 35B A3B,high,58.54,51.76,65.31,1,0.04,0.1.23,2026-12-25
-OpenClaw,Qwen4 35B A3B,high,58.40,51.58,65.22,1,0.05,0.1.23,2026-12-25
-Hermes Agent,Qwen4 35B A3B,high,58.31,51.51,65.12,1,0.08,0.1.23,2026-12-25
-mini-swe-agent,Qwen4 35B A3B,high,58.30,51.54,65.06,1,0.04,0.1.23,2026-12-25
-Bionic,Qwen4 35B A3B,high,57.95,51.21,64.69,1,0.05,0.1.23,2026-12-25
-oh-my-pi,Qwen4 35B A3B,high,57.63,50.79,64.46,1,0.09,0.1.23,2026-12-25
-Antigravity CLI,Qwen4 35B A3B,high,57.38,50.59,64.17,1,0.08,0.1.23,2026-12-25
-GitHub Copilot CLI,Qwen4 35B A3B,high,57.25,50.58,63.92,1,0.05,0.1.23,2026-12-25
-Cline,Qwen4 35B A3B,high,57.22,50.49,63.94,1,0.05,0.1.23,2026-12-25
-OpenCode,Qwen4 35B A3B,high,57.19,50.37,64.01,19,0.08,0.1.23,2026-12-25
-Oppi,Qwen4 35B A3B,high,56.88,50.11,63.64,19,0.05,0.1.23,2026-12-25
-Codex,Qwen4 35B A3B,high,56.70,50.06,63.35,1,0.08,0.1.23,2026-12-25
-Reasonix,Qwen4 35B A3B,high,56.03,49.25,62.81,19,0.12,0.1.23,2026-12-25
-Pi,Qwen4 35B A3B,high,53.60,46.81,60.39,19,0.04,0.1.23,2026-12-25
-Crush,Qwen4 35B A3B,high,51.30,44.47,58.13,23,0.06,0.1.23,2026-12-25
-MiniMax Code,Qwen4 35B A3B,high,50.27,43.40,57.13,23,0.06,0.1.23,2026-12-25
-Mistral Vibe,Qwen4 35B A3B,high,48.11,41.22,55.00,23,0.07,0.1.23,2026-12-25
-OpenCode,Inkling 2 Mini,max,48.31,41.44,55.18,1,0.19,0.1.23,2026-12-25
-Oppi,Inkling 2 Mini,max,47.66,40.84,54.49,1,0.20,0.1.23,2026-12-25
-Cline,Inkling 2 Mini,max,47.30,40.46,54.14,1,0.21,0.1.23,2026-12-25
-GitHub Copilot CLI,Inkling 2 Mini,max,46.99,40.16,53.82,1,0.18,0.1.23,2026-12-25
-mini-swe-agent,Inkling 2 Mini,max,46.42,39.58,53.26,1,0.23,0.1.23,2026-12-25
-Grok Build,Inkling 2 Mini,max,46.10,39.31,52.90,1,0.20,0.1.23,2026-12-25
-DeepSeek Harness,Inkling 2 Mini,max,45.40,38.51,52.29,1,0.22,0.1.23,2026-12-25
-Codex,Inkling 2 Mini,max,44.46,37.65,51.26,1,0.19,0.1.23,2026-12-25
-oh-my-pi,Inkling 2 Mini,max,44.39,37.55,51.23,1,0.27,0.1.23,2026-12-25
-OpenClaw,Inkling 2 Mini,max,44.35,37.50,51.19,1,0.22,0.1.23,2026-12-25
-goose,Inkling 2 Mini,max,43.88,37.07,50.69,11,0.15,0.1.23,2026-12-25
-Pi,Inkling 2 Mini,max,43.77,36.95,50.59,11,0.20,0.1.23,2026-12-25
-Bionic,Inkling 2 Mini,max,43.65,36.86,50.43,11,0.21,0.1.23,2026-12-25
-Hermes Agent,Inkling 2 Mini,max,43.04,36.22,49.86,11,0.24,0.1.23,2026-12-25
-ZCode,Inkling 2 Mini,max,43.02,36.30,49.75,11,0.24,0.1.23,2026-12-25
-Kimi Code,Inkling 2 Mini,max,42.20,35.38,49.02,11,0.26,0.1.23,2026-12-25
-Claude Code,Inkling 2 Mini,max,41.50,34.73,48.26,11,0.25,0.1.23,2026-12-25
-Antigravity CLI,Inkling 2 Mini,max,41.39,34.59,48.19,11,0.25,0.1.23,2026-12-25
-Crush,Inkling 2 Mini,max,37.90,31.34,44.47,19,0.22,0.1.23,2026-12-25
-Reasonix,Inkling 2 Mini,max,36.28,29.90,42.65,19,0.38,0.1.23,2026-12-25
-OpenHands SDK,Inkling 2 Mini,max,34.11,27.59,40.63,19,0.21,0.1.23,2026-12-25
-Qwen Code,Inkling 2 Mini,max,27.29,21.25,33.33,22,0.39,0.1.23,2026-12-25
-MiniMax Code,Inkling 2 Mini,max,19.83,14.34,25.33,23,0.27,0.1.23,2026-12-25
-fx,Inkling 2 Mini,max,15.95,10.82,21.09,24,0.13,0.1.23,2026-12-25
-Mistral Vibe,Inkling 2 Mini,max,12.64,7.95,17.33,24,0.51,0.1.23,2026-12-25
-Bionic,Flint,default,29.31,23.41,35.20,1,0.59,0.1.23,2026-12-25
-GitHub Copilot CLI,Flint,default,28.12,22.21,34.02,1,1.13,0.1.23,2026-12-25
-mini-swe-agent,Flint,default,27.70,21.79,33.61,1,0.86,0.1.23,2026-12-25
-ZCode,Flint,default,27.23,21.37,33.10,1,1.19,0.1.23,2026-12-25
-goose,Flint,default,26.73,20.91,32.56,1,0.48,0.1.23,2026-12-25
-Kimi Code,Flint,default,26.54,20.72,32.36,1,1.18,0.1.23,2026-12-25
-Crush,Flint,default,25.75,19.81,31.69,1,0.45,0.1.23,2026-12-25
-Pi,Flint,default,25.48,19.58,31.38,9,1.09,0.1.23,2026-12-25
-MiniMax Code,Flint,default,25.16,19.43,30.89,9,1.38,0.1.23,2026-12-25
-Codex,Flint,default,24.99,19.44,30.54,9,1.02,0.1.23,2026-12-25
-Mistral Vibe,Flint,default,24.90,19.08,30.72,1,0.52,0.1.23,2026-12-25
-Oppi,Flint,default,24.66,18.90,30.43,9,0.82,0.1.23,2026-12-25
-Claude Code,Flint,default,24.50,18.91,30.09,9,1.10,0.1.23,2026-12-25
-OpenCode,Flint,default,24.01,18.31,29.71,9,0.92,0.1.23,2026-12-25
-Cline,Flint,default,23.96,18.40,29.53,9,0.86,0.1.23,2026-12-25
-Reasonix,Flint,default,23.86,18.17,29.54,9,1.30,0.1.23,2026-12-25
-Hermes Agent,Flint,default,23.21,17.52,28.89,9,1.08,0.1.23,2026-12-25
-DeepSeek Harness,Flint,default,22.21,16.56,27.87,9,0.92,0.1.23,2026-12-25
-oh-my-pi,Flint,default,22.17,16.51,27.84,9,0.94,0.1.23,2026-12-25
-OpenHands SDK,Flint,default,21.20,15.77,26.63,20,0.49,0.1.23,2026-12-25
-OpenClaw,Flint,default,19.44,14.02,24.87,20,0.86,0.1.23,2026-12-25
-Grok Build,Flint,default,17.52,12.28,22.77,20,1.65,0.1.23,2026-12-25
-Qwen Code,Flint,default,16.05,11.06,21.05,23,0.29,0.1.23,2026-12-25
-fx,Flint,default,10.50,6.04,14.95,24,1.59,0.1.23,2026-12-25
-Antigravity CLI,Flint,default,3.45,0.29,6.60,25,16.16,0.1.23,2026-12-25
+Oppi,GLM-5.3-Flash,high,70.45,64.19,76.71,1,0.28,0.1.24,2026-12-26
+Bionic,GLM-5.3-Flash,high,68.95,62.58,75.33,1,0.28,0.1.24,2026-12-26
+goose,GLM-5.3-Flash,high,67.72,61.31,74.13,1,0.26,0.1.24,2026-12-26
+FreeHand 0.1.3,GLM-5.3-Flash,high,67.27,60.78,73.75,1,0.19,0.1.24,2026-12-26
+MiniMax Code,GLM-5.3-Flash,high,67.03,60.58,73.48,1,0.27,0.1.24,2026-12-26
+FreeHand 0.1.6,GLM-5.3-Flash,high,66.73,60.22,73.24,1,0.20,0.1.24,2026-12-26
+OpenCode,GLM-5.3-Flash,high,66.15,59.65,72.64,7,0.25,0.1.24,2026-12-26
+Grok Build,GLM-5.3-Flash,high,66.00,59.45,72.55,7,0.26,0.1.24,2026-12-26
+Pi,GLM-5.3-Flash,high,65.07,58.52,71.62,7,0.24,0.1.24,2026-12-26
+Prime Agent,GLM-5.3-Flash,high,64.68,58.14,71.23,7,0.32,0.1.24,2026-12-26
+GitHub Copilot CLI,GLM-5.3-Flash,high,64.64,58.09,71.20,7,0.45,0.1.24,2026-12-26
+fx,GLM-5.3-Flash,high,64.46,57.86,71.05,7,0.26,0.1.24,2026-12-26
+Crush,GLM-5.3-Flash,high,63.93,57.29,70.57,7,0.32,0.1.24,2026-12-26
+mini-swe-agent,GLM-5.3-Flash,high,63.93,57.29,70.57,7,0.35,0.1.24,2026-12-26
+Kimi Code,GLM-5.3-Flash,high,63.73,57.09,70.38,7,0.34,0.1.24,2026-12-26
+DeepSeek Harness,GLM-5.3-Flash,high,63.09,56.40,69.78,7,0.42,0.1.24,2026-12-26
+OpenHands SDK,GLM-5.3-Flash,high,62.91,56.32,69.50,7,0.27,0.1.24,2026-12-26
+ZCode,GLM-5.3-Flash,high,62.46,55.80,69.12,7,0.26,0.1.24,2026-12-26
+Hermes Agent,GLM-5.3-Flash,high,62.31,55.62,69.00,7,0.29,0.1.24,2026-12-26
+Cline,GLM-5.3-Flash,high,61.95,55.31,68.60,7,0.28,0.1.24,2026-12-26
+Antigravity CLI,GLM-5.3-Flash,high,61.50,54.79,68.21,7,0.54,0.1.24,2026-12-26
+Claude Code,GLM-5.3-Flash,high,61.50,54.79,68.21,7,0.30,0.1.24,2026-12-26
+OpenClaw,GLM-5.3-Flash,high,60.39,53.63,67.16,23,0.30,0.1.24,2026-12-26
+Mistral Vibe,GLM-5.3-Flash,high,59.09,52.28,65.89,23,0.27,0.1.24,2026-12-26
+Qwen Code,GLM-5.3-Flash,high,58.62,51.83,65.40,23,0.34,0.1.24,2026-12-26
+Reasonix,GLM-5.3-Flash,high,58.34,51.56,65.12,23,0.33,0.1.24,2026-12-26
+oh-my-pi,GLM-5.3-Flash,high,57.74,50.91,64.58,23,0.32,0.1.24,2026-12-26
+Codex,GLM-5.3-Flash,high,50.62,44.04,57.19,28,0.33,0.1.24,2026-12-26
+RLM,GLM-5.3-Flash,high,27.91,22.27,33.55,29,0.11,0.1.24,2026-12-26
+Oppi,DeepSeek V4.1 Flash,high,74.48,68.51,80.45,1,0.10,0.1.24,2026-12-26
+FreeHand 0.1.3,DeepSeek V4.1 Flash,high,73.25,67.19,79.32,1,0.09,0.1.24,2026-12-26
+Prime Agent,DeepSeek V4.1 Flash,high,72.09,66.05,78.12,1,0.12,0.1.24,2026-12-26
+Grok Build,DeepSeek V4.1 Flash,high,71.64,65.45,77.83,1,0.10,0.1.24,2026-12-26
+DeepSeek Harness,DeepSeek V4.1 Flash,high,71.54,65.27,77.82,1,0.12,0.1.24,2026-12-26
+OpenHands SDK,DeepSeek V4.1 Flash,high,71.41,65.19,77.63,1,0.11,0.1.24,2026-12-26
+FreeHand 0.1.6,DeepSeek V4.1 Flash,high,71.14,64.96,77.32,1,0.10,0.1.24,2026-12-26
+Codex,DeepSeek V4.1 Flash,high,70.53,64.25,76.81,1,0.09,0.1.24,2026-12-26
+Claude Code,DeepSeek V4.1 Flash,high,70.18,63.91,76.44,9,0.14,0.1.24,2026-12-26
+Antigravity CLI,DeepSeek V4.1 Flash,high,70.15,63.84,76.46,9,0.11,0.1.24,2026-12-26
+GitHub Copilot CLI,DeepSeek V4.1 Flash,high,69.79,63.53,76.05,9,0.09,0.1.24,2026-12-26
+OpenCode,DeepSeek V4.1 Flash,high,69.61,63.26,75.95,9,0.10,0.1.24,2026-12-26
+Kimi Code,DeepSeek V4.1 Flash,high,68.86,62.58,75.14,9,0.11,0.1.24,2026-12-26
+mini-swe-agent,DeepSeek V4.1 Flash,high,68.46,62.03,74.89,9,0.13,0.1.24,2026-12-26
+Cline,DeepSeek V4.1 Flash,high,68.41,62.07,74.74,9,0.11,0.1.24,2026-12-26
+Pi,DeepSeek V4.1 Flash,high,68.38,61.96,74.80,9,0.10,0.1.24,2026-12-26
+ZCode,DeepSeek V4.1 Flash,high,68.34,61.92,74.77,9,0.10,0.1.24,2026-12-26
+MiniMax Code,DeepSeek V4.1 Flash,high,67.95,61.56,74.34,9,0.10,0.1.24,2026-12-26
+fx,DeepSeek V4.1 Flash,high,67.14,60.72,73.56,9,0.12,0.1.24,2026-12-26
+Bionic,DeepSeek V4.1 Flash,high,66.41,59.98,72.83,21,0.10,0.1.24,2026-12-26
+Qwen Code,DeepSeek V4.1 Flash,high,65.87,59.41,72.32,9,0.12,0.1.24,2026-12-26
+goose,DeepSeek V4.1 Flash,high,65.46,58.90,72.02,21,0.10,0.1.24,2026-12-26
+Mistral Vibe,DeepSeek V4.1 Flash,high,65.45,58.93,71.98,21,0.11,0.1.24,2026-12-26
+OpenClaw,DeepSeek V4.1 Flash,high,65.01,58.40,71.62,21,0.10,0.1.24,2026-12-26
+Reasonix,DeepSeek V4.1 Flash,high,63.90,57.43,70.37,21,0.10,0.1.24,2026-12-26
+Hermes Agent,DeepSeek V4.1 Flash,high,63.39,56.73,70.05,21,0.11,0.1.24,2026-12-26
+Crush,DeepSeek V4.1 Flash,high,61.92,55.24,68.60,27,0.10,0.1.24,2026-12-26
+oh-my-pi,DeepSeek V4.1 Flash,high,61.72,55.06,68.39,27,0.13,0.1.24,2026-12-26
+RLM,DeepSeek V4.1 Flash,high,33.79,27.88,39.70,29,0.15,0.1.24,2026-12-26
+mini-swe-agent,Mistral 5 Nano,high,77.83,72.11,83.55,1,0.06,0.1.24,2026-12-26
+GitHub Copilot CLI,Mistral 5 Nano,high,77.79,72.10,83.47,1,0.09,0.1.24,2026-12-26
+Bionic,Mistral 5 Nano,high,77.49,71.73,83.24,1,0.08,0.1.24,2026-12-26
+Oppi,Mistral 5 Nano,high,77.49,71.73,83.24,1,0.09,0.1.24,2026-12-26
+goose,Mistral 5 Nano,high,77.36,71.72,83.00,1,0.10,0.1.24,2026-12-26
+Cline,Mistral 5 Nano,high,76.98,71.24,82.72,1,0.10,0.1.24,2026-12-26
+Codex,Mistral 5 Nano,high,76.79,71.02,82.55,1,0.10,0.1.24,2026-12-26
+Grok Build,Mistral 5 Nano,high,76.21,70.38,82.04,1,0.13,0.1.24,2026-12-26
+Hermes Agent,Mistral 5 Nano,high,75.94,70.11,81.77,1,0.12,0.1.24,2026-12-26
+Pi,Mistral 5 Nano,high,75.86,70.05,81.67,1,0.09,0.1.24,2026-12-26
+ZCode,Mistral 5 Nano,high,74.56,68.61,80.50,1,0.15,0.1.24,2026-12-26
+OpenCode,Mistral 5 Nano,high,74.52,68.56,80.48,1,0.15,0.1.24,2026-12-26
+Kimi Code,Mistral 5 Nano,high,74.18,68.19,80.16,1,0.16,0.1.24,2026-12-26
+fx,Mistral 5 Nano,high,73.74,67.86,79.62,16,0.12,0.1.24,2026-12-26
+FreeHand 0.1.6,Mistral 5 Nano,high,73.73,67.61,79.84,1,0.17,0.1.24,2026-12-26
+FreeHand 0.1.3,Mistral 5 Nano,high,73.71,67.71,79.72,1,0.18,0.1.24,2026-12-26
+Crush,Mistral 5 Nano,high,73.57,67.48,79.66,16,0.19,0.1.24,2026-12-26
+Antigravity CLI,Mistral 5 Nano,high,73.22,67.14,79.30,16,0.21,0.1.24,2026-12-26
+OpenHands SDK,Mistral 5 Nano,high,73.21,67.18,79.25,16,0.09,0.1.24,2026-12-26
+OpenClaw,Mistral 5 Nano,high,73.07,66.95,79.19,16,0.12,0.1.24,2026-12-26
+Claude Code,Mistral 5 Nano,high,72.74,66.80,78.68,16,0.26,0.1.24,2026-12-26
+DeepSeek Harness,Mistral 5 Nano,high,72.06,65.92,78.21,16,0.22,0.1.24,2026-12-26
+MiniMax Code,Mistral 5 Nano,high,71.55,65.47,77.63,16,0.09,0.1.24,2026-12-26
+Prime Agent,Mistral 5 Nano,high,71.01,64.94,77.07,16,0.13,0.1.24,2026-12-26
+oh-my-pi,Mistral 5 Nano,high,70.23,63.91,76.55,16,0.15,0.1.24,2026-12-26
+Mistral Vibe,Mistral 5 Nano,high,67.25,60.91,73.59,26,0.10,0.1.24,2026-12-26
+Reasonix,Mistral 5 Nano,high,64.27,57.95,70.59,26,0.22,0.1.24,2026-12-26
+Qwen Code,Mistral 5 Nano,high,38.01,33.26,42.76,28,0.30,0.1.24,2026-12-26
+RLM,Mistral 5 Nano,high,1.92,0.00,4.62,29,0.04,0.1.24,2026-12-26
+Claude Code,Qwen4 35B A3B,high,61.86,55.13,68.58,1,0.09,0.1.24,2026-12-26
+OpenHands SDK,Qwen4 35B A3B,high,61.73,55.04,68.42,1,0.06,0.1.24,2026-12-26
+Qwen Code,Qwen4 35B A3B,high,60.00,53.24,66.77,1,0.07,0.1.24,2026-12-26
+DeepSeek Harness,Qwen4 35B A3B,high,59.90,53.11,66.69,1,0.08,0.1.24,2026-12-26
+Grok Build,Qwen4 35B A3B,high,59.74,52.95,66.53,1,0.09,0.1.24,2026-12-26
+FreeHand 0.1.6,Qwen4 35B A3B,high,59.41,52.70,66.13,1,0.03,0.1.24,2026-12-26
+ZCode,Qwen4 35B A3B,high,59.24,52.45,66.03,1,0.07,0.1.24,2026-12-26
+Kimi Code,Qwen4 35B A3B,high,59.22,52.53,65.91,1,0.06,0.1.24,2026-12-26
+fx,Qwen4 35B A3B,high,59.10,52.42,65.78,1,0.06,0.1.24,2026-12-26
+FreeHand 0.1.3,Qwen4 35B A3B,high,58.84,52.10,65.58,1,0.03,0.1.24,2026-12-26
+goose,Qwen4 35B A3B,high,58.54,51.76,65.31,1,0.04,0.1.24,2026-12-26
+OpenClaw,Qwen4 35B A3B,high,58.40,51.58,65.22,1,0.05,0.1.24,2026-12-26
+Hermes Agent,Qwen4 35B A3B,high,58.31,51.51,65.12,1,0.08,0.1.24,2026-12-26
+mini-swe-agent,Qwen4 35B A3B,high,58.30,51.54,65.06,1,0.04,0.1.24,2026-12-26
+Bionic,Qwen4 35B A3B,high,57.95,51.21,64.69,1,0.05,0.1.24,2026-12-26
+oh-my-pi,Qwen4 35B A3B,high,57.63,50.79,64.46,1,0.09,0.1.24,2026-12-26
+Antigravity CLI,Qwen4 35B A3B,high,57.38,50.59,64.17,1,0.08,0.1.24,2026-12-26
+GitHub Copilot CLI,Qwen4 35B A3B,high,57.25,50.58,63.92,1,0.05,0.1.24,2026-12-26
+Cline,Qwen4 35B A3B,high,57.22,50.49,63.94,1,0.05,0.1.24,2026-12-26
+OpenCode,Qwen4 35B A3B,high,57.19,50.37,64.01,21,0.08,0.1.24,2026-12-26
+Oppi,Qwen4 35B A3B,high,56.88,50.11,63.64,21,0.05,0.1.24,2026-12-26
+Codex,Qwen4 35B A3B,high,56.70,50.06,63.35,1,0.08,0.1.24,2026-12-26
+Reasonix,Qwen4 35B A3B,high,56.03,49.25,62.81,21,0.12,0.1.24,2026-12-26
+Prime Agent,Qwen4 35B A3B,high,54.38,47.55,61.21,21,0.07,0.1.24,2026-12-26
+Pi,Qwen4 35B A3B,high,53.60,46.81,60.39,21,0.04,0.1.24,2026-12-26
+Crush,Qwen4 35B A3B,high,51.30,44.47,58.13,26,0.06,0.1.24,2026-12-26
+MiniMax Code,Qwen4 35B A3B,high,50.27,43.40,57.13,26,0.06,0.1.24,2026-12-26
+Mistral Vibe,Qwen4 35B A3B,high,48.11,41.22,55.00,26,0.07,0.1.24,2026-12-26
+RLM,Qwen4 35B A3B,high,24.99,19.54,30.44,29,0.02,0.1.24,2026-12-26
+OpenCode,Inkling 2 Mini,max,48.31,41.44,55.18,1,0.19,0.1.24,2026-12-26
+Oppi,Inkling 2 Mini,max,47.66,40.84,54.49,1,0.20,0.1.24,2026-12-26
+Cline,Inkling 2 Mini,max,47.30,40.46,54.14,1,0.21,0.1.24,2026-12-26
+GitHub Copilot CLI,Inkling 2 Mini,max,46.99,40.16,53.82,1,0.18,0.1.24,2026-12-26
+mini-swe-agent,Inkling 2 Mini,max,46.42,39.58,53.26,1,0.23,0.1.24,2026-12-26
+Grok Build,Inkling 2 Mini,max,46.10,39.31,52.90,1,0.20,0.1.24,2026-12-26
+DeepSeek Harness,Inkling 2 Mini,max,45.40,38.51,52.29,1,0.22,0.1.24,2026-12-26
+Codex,Inkling 2 Mini,max,44.46,37.65,51.26,1,0.19,0.1.24,2026-12-26
+oh-my-pi,Inkling 2 Mini,max,44.39,37.55,51.23,1,0.27,0.1.24,2026-12-26
+OpenClaw,Inkling 2 Mini,max,44.35,37.50,51.19,1,0.22,0.1.24,2026-12-26
+goose,Inkling 2 Mini,max,43.88,37.07,50.69,11,0.15,0.1.24,2026-12-26
+Pi,Inkling 2 Mini,max,43.77,36.95,50.59,11,0.20,0.1.24,2026-12-26
+Bionic,Inkling 2 Mini,max,43.65,36.86,50.43,11,0.21,0.1.24,2026-12-26
+Hermes Agent,Inkling 2 Mini,max,43.04,36.22,49.86,11,0.24,0.1.24,2026-12-26
+ZCode,Inkling 2 Mini,max,43.02,36.30,49.75,11,0.24,0.1.24,2026-12-26
+Prime Agent,Inkling 2 Mini,max,42.83,36.11,49.56,11,0.21,0.1.24,2026-12-26
+Kimi Code,Inkling 2 Mini,max,42.20,35.38,49.02,11,0.26,0.1.24,2026-12-26
+Claude Code,Inkling 2 Mini,max,41.50,34.73,48.26,11,0.25,0.1.24,2026-12-26
+Antigravity CLI,Inkling 2 Mini,max,41.39,34.59,48.19,11,0.25,0.1.24,2026-12-26
+Crush,Inkling 2 Mini,max,37.90,31.34,44.47,20,0.22,0.1.24,2026-12-26
+Reasonix,Inkling 2 Mini,max,36.28,29.90,42.65,20,0.38,0.1.24,2026-12-26
+OpenHands SDK,Inkling 2 Mini,max,34.11,27.59,40.63,20,0.21,0.1.24,2026-12-26
+Qwen Code,Inkling 2 Mini,max,27.29,21.25,33.33,23,0.39,0.1.24,2026-12-26
+FreeHand 0.1.6,Inkling 2 Mini,max,21.66,16.17,27.16,24,2.04,0.1.24,2026-12-26
+FreeHand 0.1.3,Inkling 2 Mini,max,21.32,15.85,26.78,24,2.22,0.1.24,2026-12-26
+MiniMax Code,Inkling 2 Mini,max,19.83,14.34,25.33,24,0.27,0.1.24,2026-12-26
+fx,Inkling 2 Mini,max,15.95,10.82,21.09,27,0.13,0.1.24,2026-12-26
+Mistral Vibe,Inkling 2 Mini,max,12.64,7.95,17.33,27,0.51,0.1.24,2026-12-26
+RLM,Inkling 2 Mini,max,4.02,0.72,7.33,29,0.06,0.1.24,2026-12-26
+Bionic,Flint,default,29.31,23.41,35.20,1,0.59,0.1.24,2026-12-26
+GitHub Copilot CLI,Flint,default,28.12,22.21,34.02,1,1.13,0.1.24,2026-12-26
+mini-swe-agent,Flint,default,27.70,21.79,33.61,1,0.86,0.1.24,2026-12-26
+ZCode,Flint,default,27.23,21.37,33.10,1,1.19,0.1.24,2026-12-26
+goose,Flint,default,26.73,20.91,32.56,1,0.48,0.1.24,2026-12-26
+Kimi Code,Flint,default,26.54,20.72,32.36,1,1.18,0.1.24,2026-12-26
+Crush,Flint,default,25.75,19.81,31.69,1,0.45,0.1.24,2026-12-26
+Pi,Flint,default,25.48,19.58,31.38,9,1.09,0.1.24,2026-12-26
+MiniMax Code,Flint,default,25.16,19.43,30.89,9,1.38,0.1.24,2026-12-26
+Codex,Flint,default,24.99,19.44,30.54,9,1.02,0.1.24,2026-12-26
+Mistral Vibe,Flint,default,24.90,19.08,30.72,1,0.52,0.1.24,2026-12-26
+Prime Agent,Flint,default,24.67,18.85,30.49,9,0.80,0.1.24,2026-12-26
+Oppi,Flint,default,24.66,18.90,30.43,9,0.82,0.1.24,2026-12-26
+Claude Code,Flint,default,24.50,18.91,30.09,9,1.10,0.1.24,2026-12-26
+OpenCode,Flint,default,24.01,18.31,29.71,9,0.92,0.1.24,2026-12-26
+Cline,Flint,default,23.96,18.40,29.53,9,0.86,0.1.24,2026-12-26
+Reasonix,Flint,default,23.86,18.17,29.54,9,1.30,0.1.24,2026-12-26
+Hermes Agent,Flint,default,23.21,17.52,28.89,9,1.08,0.1.24,2026-12-26
+DeepSeek Harness,Flint,default,22.21,16.56,27.87,9,0.92,0.1.24,2026-12-26
+oh-my-pi,Flint,default,22.17,16.51,27.84,9,0.94,0.1.24,2026-12-26
+OpenHands SDK,Flint,default,21.20,15.77,26.63,21,0.49,0.1.24,2026-12-26
+OpenClaw,Flint,default,19.44,14.02,24.87,21,0.86,0.1.24,2026-12-26
+Grok Build,Flint,default,17.52,12.28,22.77,21,1.65,0.1.24,2026-12-26
+Qwen Code,Flint,default,16.05,11.06,21.05,24,0.29,0.1.24,2026-12-26
+FreeHand 0.1.6,Flint,default,14.18,9.34,19.01,24,4.48,0.1.24,2026-12-26
+FreeHand 0.1.3,Flint,default,11.49,6.93,16.06,26,3.61,0.1.24,2026-12-26
+fx,Flint,default,10.50,6.04,14.95,26,1.59,0.1.24,2026-12-26
+RLM,Flint,default,8.62,4.43,12.81,26,0.17,0.1.24,2026-12-26
+Antigravity CLI,Flint,default,3.45,0.29,6.60,29,16.16,0.1.24,2026-12-26

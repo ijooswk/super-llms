@@ -20,7 +20,7 @@
 | `data/harness_scores.csv` | 같은 모델에서 하네스별 점수(%)와 95% 신뢰구간, 순위, 해결한 작업당 비용. `scripts/update_harness_scores.py`가 생성 |
 | `data/regions.csv` | 공급사 API의 홍콩·중국·한국·일본 지원 여부와 출처 |
 | `scripts/update_task_scores.py` | Epoch AI 데이터로 `data/task_scores.csv`를 다시 생성. `models.csv`나 `tasks.csv`를 바꾼 뒤 실행 |
-| `scripts/update_harness_scores.py` | Harness Leaderboard 최신 릴리스로 `data/harness_scores.csv`를 다시 생성. huggingface.co 접속이 필요하며, 내려받은 `cells.csv` 경로를 인자로 줄 수도 있음 |
+| `scripts/update_harness_scores.py` | Harness Leaderboard 최신 릴리스로 `data/harness_scores.csv`를 다시 생성. 추가되거나 빠진 하네스는 자동 반영. huggingface.co와 us.aws.cdn.hf.co 접속이 필요하며, 내려받은 `cells.csv` 경로를 인자로 줄 수도 있음 |
 | `scripts/validate.py` | 데이터 검증. 갱신 후 커밋 전에 실행 |
 
 ## 로컬 실행
