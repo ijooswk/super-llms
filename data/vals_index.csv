@@ -1,23 +1,23 @@
 model,score,stderr,version,source_url,checked
-GPT-6.3 Astra,71.74,1.13,v2.3,https://www.vals.ai/models/openai_gpt-6.3-astra,2026-12-28
-Claude Fable 5.2,70.35,1.02,v2.3,https://www.vals.ai/models/anthropic_claude-fable-5-2,2026-12-28
-Claude Opus 5.6,70.03,1.22,v2.3,https://www.vals.ai/models/anthropic_claude-opus-5-6,2026-12-28
-Gemini 4 Neon,69.76,1.19,v2.3,https://www.vals.ai/models/google_gemini-4-neon,2026-12-28
-Gemini 4 Carbon,69.27,1.16,v2.3,https://www.vals.ai/models/google_gemini-4-carbon,2026-12-28
-Claude Sonnet 5.6,68.28,1.16,v2.3,https://www.vals.ai/models/anthropic_claude-sonnet-5-6,2026-12-28
-Gemini 4 Hydrogen,67.30,1.17,v2.3,https://www.vals.ai/models/google_gemini-4-hydrogen,2026-12-28
-GPT-6.2 Sol,65.00,1.18,v2.3,https://www.vals.ai/models/openai_gpt-6.2-sol,2026-12-28
-Gemini Helium,63.55,1.18,v2.3,https://www.vals.ai/models/google_gemini-helium,2026-12-28
-Muse Wonder,63.27,1.11,v2.3,https://www.vals.ai/models/meta_muse-wonder,2026-12-28
-MiniMax-M4,61.90,1.28,v2.3,https://www.vals.ai/models/minimax_MiniMax-M4,2026-12-28
-Muse Ember 1.1,61.72,1.32,v2.3,https://www.vals.ai/models/meta_muse-ember-1-1,2026-12-28
-DeepSeek V4.1 Flash 1214,61.46,1.30,v2.3,https://www.vals.ai/models/deepseek_deepseek-v4.1-flash-1214,2026-12-28
-Kimi K3.1 Pro,61.15,1.33,v2.3,https://www.vals.ai/models/kimi_kimi-k3.1-pro,2026-12-28
-Mistral 5 Flash,60.25,1.29,v2.3,https://www.vals.ai/models/mistralai_mistral-5-flash,2026-12-28
-GPT-6.1 Terra,59.84,1.06,v2.3,https://www.vals.ai/models/openai_gpt-6.1-terra,2026-12-28
-Mistral 5 Nano,58.87,1.25,v2.3,https://www.vals.ai/models/mistralai_mistral-5-nano,2026-12-28
-Claude Haiku 5.5,57.18,1.32,v2.3,https://www.vals.ai/models/anthropic_claude-haiku-5-5,2026-12-28
-Muse Glimmer 1.5,56.78,1.24,v2.3,https://www.vals.ai/models/meta_muse-glimmer-1.5-30b,2026-12-28
-Amazon Ergo,56.59,1.30,v2.3,https://www.vals.ai/models/amazon_ergo-1.0,2026-12-28
-GLM-5.4,56.09,1.33,v2.3,https://www.vals.ai/models/zai_glm-5.4,2026-12-28
-GLM-5.3-Flash,49.57,1.19,v2.3,https://www.vals.ai/models/zai_glm-5.3-flash,2026-12-28
+GPT-6.3 Astra,71.74,1.13,v2.3,https://www.vals.ai/models/openai_gpt-6.3-astra,2026-12-30
+Claude Fable 5.2,70.35,1.02,v2.3,https://www.vals.ai/models/anthropic_claude-fable-5-2,2026-12-30
+Claude Opus 5.6,70.03,1.22,v2.3,https://www.vals.ai/models/anthropic_claude-opus-5-6,2026-12-30
+Gemini 4 Neon,69.76,1.19,v2.3,https://www.vals.ai/models/google_gemini-4-neon,2026-12-30
+Gemini 4 Carbon,69.27,1.16,v2.3,https://www.vals.ai/models/google_gemini-4-carbon,2026-12-30
+Claude Sonnet 5.6,68.28,1.16,v2.3,https://www.vals.ai/models/anthropic_claude-sonnet-5-6,2026-12-30
+Gemini 4 Hydrogen,67.30,1.17,v2.3,https://www.vals.ai/models/google_gemini-4-hydrogen,2026-12-30
+GPT-6.2 Sol,65.00,1.18,v2.3,https://www.vals.ai/models/openai_gpt-6.2-sol,2026-12-30
+Gemini Helium,63.55,1.18,v2.3,https://www.vals.ai/models/google_gemini-helium,2026-12-30
+Muse Wonder,63.27,1.11,v2.3,https://www.vals.ai/models/meta_muse-wonder,2026-12-30
+MiniMax-M4,61.90,1.28,v2.3,https://www.vals.ai/models/minimax_MiniMax-M4,2026-12-30
+Muse Ember 1.1,61.72,1.32,v2.3,https://www.vals.ai/models/meta_muse-ember-1-1,2026-12-30
+DeepSeek V4.1 Flash 1214,61.46,1.30,v2.3,https://www.vals.ai/models/deepseek_deepseek-v4.1-flash-1214,2026-12-30
+Kimi K3.1 Pro,61.15,1.33,v2.3,https://www.vals.ai/models/kimi_kimi-k3.1-pro,2026-12-30
+Mistral 5 Flash,60.25,1.29,v2.3,https://www.vals.ai/models/mistralai_mistral-5-flash,2026-12-30
+GPT-6.1 Terra,59.84,1.06,v2.3,https://www.vals.ai/models/openai_gpt-6.1-terra,2026-12-30
+Mistral 5 Nano,58.87,1.25,v2.3,https://www.vals.ai/models/mistralai_mistral-5-nano,2026-12-30
+Claude Haiku 5.5,57.18,1.32,v2.3,https://www.vals.ai/models/anthropic_claude-haiku-5-5,2026-12-30
+Muse Glimmer 1.5,56.78,1.24,v2.3,https://www.vals.ai/models/meta_muse-glimmer-1.5-30b,2026-12-30
+Amazon Ergo,56.59,1.30,v2.3,https://www.vals.ai/models/amazon_ergo-1.0,2026-12-30
+GLM-5.4,56.09,1.33,v2.3,https://www.vals.ai/models/zai_glm-5.4,2026-12-30
+GLM-5.3-Flash,49.57,1.19,v2.3,https://www.vals.ai/models/zai_glm-5.3-flash,2026-12-30

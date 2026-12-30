@@ -61,19 +61,20 @@ Then open http://localhost:8000.
 - Vals Index: Vals AI, https://www.vals.ai/benchmarks/vals_index (© Vals AI, not CC BY. No separate reuse terms were found on the site)
 - Harness scores: Niklaus, Belkada, Harness Leaderboard, https://huggingface.co/spaces/harness-hub/harness-leaderboard (Apache 2.0). Raw data: https://huggingface.co/buckets/harness-hub/harness-leaderboard
 - Gemini prices: https://aistudio.google.com/docs/pricing
-- Claude prices: https://bearly.ai/guides/claude-api-pricing (secondary source)
+- Claude prices: https://platform.claude.com/docs/en/about-claude/pricing
 - OpenAI prices: https://developers.openai.com/api/docs/pricing
 - Meta prices: https://dev.meta.ai/docs/pricing-rate-limits (Muse Wonder), https://dev.meta.ai/models/muse-ember (Muse Ember 1.1)
 - Grok prices: https://docs.grok.com/developers/release-notes
 - MiniMax prices: https://platform.minimax.io/docs/guides/pricing-paygo
 - DeepSeek prices: https://atomicagent.io/blog/deepseek-v4-1-flash-1214/ (secondary source)
-- Mistral prices and license: https://technspire.com/en/blog/mistral-5-is-open-weight-until-the-group-earns-1-billion
-- Kimi K3.2 Flash prices: https://apidog.com/blog/kimi-k3-2-flash-pricing/, https://www.datastudios.org/post/moonshot-ai-kimi-k3-2-flash-1m-context-api-0-30-input-1-20-output (secondary sources)
-- Tencent Hy4.1 flash prices: https://atomicagent.io/blog/tencent-hy4-1-flash/, https://felloai.com/tencent-hy4-flash/ (secondary sources)
+- Mistral prices: https://mistral.ai/news/mistral-5/
+- Mistral license: https://technspire.com/en/blog/mistral-5-is-open-weight-until-the-group-earns-1-billion (secondary source)
+- Kimi K3.2 Flash prices: https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart
+- Tencent Hy4 and Hy4.1 flash prices: https://www.tencentcloud.com/act/pro/tokenhub
 - Kimi K3.1 Pro, Qwen and GLM prices, Alibaba regions: https://agentpedia.codes/blog/where-to-run-deepseek-kimi-qwen-glm-api-providers (secondary source)
 - Release dates: `release_url` in `data/models.csv`. Tencent Hy4 uses a republished press release, and Qwen4 35B A3B and Muse Ember 1.1 use secondary sources
 - Weight availability: each provider's Hugging Face repository
 - Amazon Ergo prices: https://huggingface.co/Amazon-FMR/Ergo
 - Hardware: `source_url` in `data/hardware.csv`
-- Recommended setup by region and export controls: `source_url` and `cloud_url` in `data/infra.csv`, and `rules_url` in `data/infra_regions.csv`
-- Regional policy: `source_url` in `data/regions.csv`. Muse Wonder in South Korea: https://en.sedaily.com/world/2026/12/17/meta-bars-korea-from-top-muse-ai-models-even-at-200-a-month (secondary source)
+- Recommended setup by region and export controls: `source_url` and `cloud_url` in `data/infra.csv`, and `rules_url` in `data/infra_regions.csv`. Status of the Export Controls Modernization Act of 2026: https://www.hlc.com/en/publications/us-congress-passes-the-export-controls-modernization-act-of-2026
+- Regional policy: `source_url` in `data/regions.csv`. Muse Wonder in South Korea: https://dev.meta.ai/legal/geographic-use-policy
